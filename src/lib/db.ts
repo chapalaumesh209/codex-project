@@ -1,6 +1,7 @@
 import "dotenv/config";
 import pg from "pg";
 import { attachDatabasePool } from "@vercel/functions";
+import { SUPABASE_CA_CERT } from "./supabase-ca";
 // PostgreSQL DATE is a calendar date, not a midnight instant in the host timezone.
 pg.types.setTypeParser(1082, (value) => value);
 export type DB = pg.PoolClient;
@@ -14,7 +15,10 @@ function configuredRole(name: string, fallback: string) {
 
 export const databaseRoles = {
   tenant: configuredRole("DATABASE_TENANT_ROLE", "onboardflow_tenant"),
-  registration: configuredRole("DATABASE_REGISTRATION_ROLE", "onboardflow_registration"),
+  registration: configuredRole(
+    "DATABASE_REGISTRATION_ROLE",
+    "onboardflow_registration",
+  ),
 };
 
 export function setDatabaseRole(db: DB, role: keyof typeof databaseRoles) {
@@ -32,7 +36,9 @@ export const pool =
       process.env.DATABASE_SSL === "true"
         ? {
             rejectUnauthorized: true,
-            ca: process.env.DATABASE_SSL_CA?.replace(/\\n/g, "\n"),
+            ca:
+              process.env.DATABASE_SSL_CA?.replace(/\\n/g, "\n") ||
+              SUPABASE_CA_CERT,
           }
         : undefined,
   });
