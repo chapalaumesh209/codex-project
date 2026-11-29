@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0"
+  },
+  "name": "codex-project",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}
