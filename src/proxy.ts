@@ -14,6 +14,15 @@ export function proxy(request: NextRequest) {
       { status: 404 },
     );
   }
+  if (
+    (path === "/app" || path.startsWith("/app/")) &&
+    !request.cookies.has("of_session")
+  ) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/login";
+    destination.searchParams.set("next", path + request.nextUrl.search);
+    return NextResponse.redirect(destination, 307);
+  }
   if (process.env.VERCEL_ENV === "production" && process.env.APP_URL) {
     const canonical = new URL(process.env.APP_URL);
     if (request.nextUrl.origin !== canonical.origin) {

@@ -1,4 +1,4 @@
-import { Login } from "@/components/login";
+import { DemoEntry } from "@/components/demo-entry";
 export default function Page() {
-  return <Login allowSignup={process.env.PUBLIC_SIGNUP_ENABLED !== "false"} />;
+  return <DemoEntry />;
 }

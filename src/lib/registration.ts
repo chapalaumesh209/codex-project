@@ -14,12 +14,17 @@ export const registrationSchema = z
   })
   .strict();
 
-export async function registerWorkspace(input: unknown, ip: string) {
-  if (process.env.PUBLIC_SIGNUP_ENABLED === "false")
+export async function registerWorkspace(
+  input: unknown,
+  ip: string,
+  mode: "signup" | "demo" = "signup",
+) {
+  if (mode === "signup" && process.env.PUBLIC_SIGNUP_ENABLED === "false")
     throw new AppError(403, "Workspace registration is currently closed.");
   const p = registrationSchema.parse(input);
-  await rateLimit("signup:ip:" + ip, 5, 3600);
-  await rateLimit("signup:global", 100, 3600);
+  const namespace = mode === "demo" ? "demo" : "signup";
+  await rateLimit(`${namespace}:ip:${ip}`, mode === "demo" ? 30 : 5, 3600);
+  await rateLimit(`${namespace}:global`, 100, 3600);
   const orgId = randomUUID(),
     userId = randomUUID(),
     raw = token();

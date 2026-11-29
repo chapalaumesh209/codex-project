@@ -17,7 +17,7 @@ import {
   Plug,
   ScrollText,
   Settings,
-  LogOut,
+  RotateCcw,
   Plus,
   Search,
   CheckCircle2,
@@ -100,22 +100,23 @@ export function Workspace({ path }: { path: string[] }) {
             <Building2 size={16} />
           </span>
           <span>
-            <strong>Organization workspace</strong>
+            <strong>Demo workspace</strong>
             <small>
               {context.data
                 ? human(context.data.actor.role)
-                : "Authentication required"}
+                : "Private to this browser"}
             </small>
           </span>
           <button
             className="icon-button"
-            aria-label="Sign out"
+            aria-label="Start a new demo workspace"
+            title="Start a new demo workspace"
             onClick={async () => {
               await api("auth/logout", { method: "POST" });
               window.location.assign("/login");
             }}
           >
-            <LogOut size={17} />
+            <RotateCcw size={17} />
           </button>
         </div>
       </aside>

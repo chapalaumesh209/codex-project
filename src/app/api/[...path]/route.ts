@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { randomBytes, randomUUID } from "node:crypto";
 import {
   authenticate,
   cookie,
@@ -54,6 +55,29 @@ async function handle(
         req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local",
       );
       return json({ organization_id: result.organization_id }, 201, {
+        "Set-Cookie": sessionCookie(result.session),
+      });
+    }
+    if (resource === "auth" && id === "demo" && method === "POST") {
+      checkOrigin(req);
+      try {
+        await authenticate(req);
+        return json({ ok: true, reused: true });
+      } catch (error) {
+        if (!(error instanceof AppError) || error.status !== 401) throw error;
+      }
+      const suffix = randomUUID();
+      const result = await registerWorkspace(
+        {
+          organization_name: `OnboardFlow Demo ${suffix.slice(0, 8)}`,
+          full_name: "Demo Owner",
+          email: `demo-${suffix}@demo.invalid`,
+          password: randomBytes(32).toString("base64url"),
+        },
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local",
+        "demo",
+      );
+      return json({ ok: true, reused: false }, 201, {
         "Set-Cookie": sessionCookie(result.session),
       });
     }
