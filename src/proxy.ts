@@ -4,6 +4,12 @@ import { NextResponse, type NextRequest } from "next/server";
 // visitors before rendering the login form on another Vercel production alias.
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  if (path === "/app/vendors" || path.startsWith("/app/vendors/")) {
+    return NextResponse.json(
+      { error: "Route not found." },
+      { status: 404 },
+    );
+  }
   if (
     /^\/(?:mcp|oauth|connect)(?:\/|$)|^\/\.well-known\/oauth-|^\/api\/(?:tokens|oauth)(?:\/|$)/.test(
       path,
