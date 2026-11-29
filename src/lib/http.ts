@@ -20,10 +20,16 @@ export function failure(error: unknown) {
     );
   if (error instanceof SyntaxError)
     return json({ error: "Request body is not valid JSON." }, 400);
-  console.error(
-    "OnboardFlow request failed:",
-    error instanceof Error ? error.name : "UnknownError",
-  );
+  const detail = error instanceof Error ? error : undefined;
+  const message = (detail?.message || "Unknown failure")
+    .replace(/((?:postgres(?:ql)?|https?):\/\/[^:\s/@]+:)[^@\s/]+@/gi, "$1[redacted]@")
+    .replace(/\b(password|passwd|pwd)\s*[=:]\s*[^\s,;]+/gi, "$1=[redacted]")
+    .slice(0, 300);
+  console.error("OnboardFlow request failed:", {
+    name: detail?.name || "UnknownError",
+    code: (error as { code?: unknown })?.code,
+    message,
+  });
   return json(
     {
       error:
