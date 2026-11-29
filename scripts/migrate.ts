@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { readdir, readFile } from "node:fs/promises";
-import { pool, transaction } from "../src/lib/db";
+import { databaseRoles, pool, transaction } from "../src/lib/db";
 await transaction(async (db) => {
   await db.query("SELECT pg_advisory_xact_lock(789001)");
   await db.query(
@@ -14,7 +14,11 @@ await transaction(async (db) => {
         .rowCount
     )
       continue;
-    await db.query(await readFile(`migrations/${file}`, "utf8"));
+    const migration = (await readFile(`migrations/${file}`, "utf8")).replace(
+      /\bonboardflow_(tenant|registration)\b/g,
+      (_, role: keyof typeof databaseRoles) => databaseRoles[role],
+    );
+    await db.query(migration);
     await db.query("INSERT INTO schema_migrations(name) VALUES($1)", [file]);
     console.log(`Applied ${file}`);
   }

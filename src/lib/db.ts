@@ -4,6 +4,22 @@ import { attachDatabasePool } from "@vercel/functions";
 // PostgreSQL DATE is a calendar date, not a midnight instant in the host timezone.
 pg.types.setTypeParser(1082, (value) => value);
 export type DB = pg.PoolClient;
+
+function configuredRole(name: string, fallback: string) {
+  const role = process.env[name] || fallback;
+  if (!/^[a-z_][a-z0-9_]{0,62}$/.test(role))
+    throw new Error(`${name} must be a PostgreSQL role identifier.`);
+  return role;
+}
+
+export const databaseRoles = {
+  tenant: configuredRole("DATABASE_TENANT_ROLE", "onboardflow_tenant"),
+  registration: configuredRole("DATABASE_REGISTRATION_ROLE", "onboardflow_registration"),
+};
+
+export function setDatabaseRole(db: DB, role: keyof typeof databaseRoles) {
+  return db.query(`SET LOCAL ROLE ${pg.escapeIdentifier(databaseRoles[role])}`);
+}
 const globalDB = globalThis as unknown as { onboardflowPool?: pg.Pool };
 export const pool =
   globalDB.onboardflowPool ??
@@ -49,7 +65,7 @@ export async function tenant<T>(
   fn: (db: DB) => Promise<T>,
 ): Promise<T> {
   return transaction(async (db) => {
-    await db.query("SET LOCAL ROLE onboardflow_tenant");
+    await setDatabaseRole(db, "tenant");
     await db.query("SELECT set_config('app.organization_id',$1,true)", [
       actor.orgId,
     ]);

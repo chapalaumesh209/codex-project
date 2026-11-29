@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { AppError, audit, transaction, type Actor } from "./db";
+import { AppError, audit, setDatabaseRole, transaction, type Actor } from "./db";
 import { hash, passwordHash, rateLimit, token } from "./security";
 import { initializeWorkspace } from "./workspace-defaults";
 import { PASSWORD_MIN_LENGTH } from "./password-policy";
@@ -27,7 +27,7 @@ export async function registerWorkspace(input: unknown, ip: string) {
   const storedPassword = passwordHash(p.password);
   try {
     await transaction(async (db) => {
-      await db.query("SET LOCAL ROLE onboardflow_registration");
+      await setDatabaseRole(db, "registration");
       await db.query(
         "INSERT INTO organizations(id,name,email_domain,settings) VALUES($1,$2,$3,$4)",
         [
@@ -56,7 +56,7 @@ export async function registerWorkspace(input: unknown, ip: string) {
         "INSERT INTO sessions(token_hash,user_id,organization_id,expires_at) VALUES($1,$2,$3,now()+interval '12 hours')",
         [hash(raw), userId, orgId],
       );
-      await db.query("SET LOCAL ROLE onboardflow_tenant");
+      await setDatabaseRole(db, "tenant");
       await db.query("SELECT set_config('app.organization_id',$1,true)", [
         orgId,
       ]);

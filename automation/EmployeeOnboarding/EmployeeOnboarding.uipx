@@ -1,12 +1,12 @@
 {
-  "DocVersion": "1.0.0",
-  "StudioMinVersion": "2025.10.0",
-  "SolutionId": "01e0c20c-24db-4fcd-80ec-a090f7832b59",
-  "Projects": [
-    {
-      "Type": "Flow",
-      "ProjectRelativePath": "ProvisionJoiner/project.uiproj",
-      "Id": "6e2ac0c2-4419-4a51-aeb9-ed56a02017ca"
-    }
-  ]
+    "DocVersion": "1.0.0",
+    "StudioMinVersion": "2025.10.0",
+    "SolutionId": "4fb6cba2-0183-4541-683c-08df4c876796",
+    "Projects": [
+        {
+            "Type": "Flow",
+            "ProjectRelativePath": "ProvisionJoiner/project.uiproj",
+            "Id": "6e2ac0c2-4419-4a51-aeb9-ed56a02017ca"
+        }
+    ]
 }
