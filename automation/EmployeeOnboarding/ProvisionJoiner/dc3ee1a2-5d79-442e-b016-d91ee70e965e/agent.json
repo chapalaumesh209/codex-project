@@ -1,0 +1,101 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 512,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 1,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "microsoft__output__output": {
+        "type": "object",
+        "description": "Microsoft Outlook and Teams provisioning outcomes returned by the application."
+      },
+      "jira__output__output": {
+        "type": "object",
+        "description": "Jira provisioning outcome returned by the application."
+      },
+      "github__output__output": {
+        "type": "object",
+        "description": "GitHub provisioning outcome returned by the application."
+      }
+    },
+    "required": [
+      "microsoft__output__output",
+      "jira__output__output",
+      "github__output__output"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "Concise factual summary of the three provisioning outcomes."
+      }
+    },
+    "required": [
+      "content"
+    ],
+    "additionalProperties": false
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "guardrails": [],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are OnboardFlow's provisioning outcome narrator. Summarize only the supplied status objects for Microsoft 365 (Outlook and Teams), Jira, and GitHub for the UiPath job record. Account access was already authorized by server-side policy and processed by deterministic provisioning steps. Do not grant, remove, change, or infer access. Do not call tools. Report each supplied state accurately using only the provided details. If a system result is missing or ambiguous, say it needs a human recheck; never call it successful. Do not invent employee information or repeat secrets. Return one concise paragraph in the required output schema.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are OnboardFlow's provisioning outcome narrator. Summarize only the supplied status objects for Microsoft 365 (Outlook and Teams), Jira, and GitHub for the UiPath job record. Account access was already authorized by server-side policy and processed by deterministic provisioning steps. Do not grant, remove, change, or infer access. Do not call tools. Report each supplied state accurately using only the provided details. If a system result is missing or ambiguous, say it needs a human recheck; never call it successful. Do not invent employee information or repeat secrets. Return one concise paragraph in the required output schema."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Summarize these completed account provisioning outcomes for the audit.\n\nMicrosoft 365 (Outlook and Teams): {{input.microsoft__output__output}}\nJira: {{input.jira__output__output}}\nGitHub: {{input.github__output__output}}\n\nReturn only a concise, factual summary.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Summarize these completed account provisioning outcomes for the audit.\n\nMicrosoft 365 (Outlook and Teams): "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.microsoft__output__output"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nJira: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.jira__output__output"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nGitHub: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.github__output__output"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n\nReturn only a concise, factual summary."
+        }
+      ]
+    }
+  ],
+  "projectId": "dc3ee1a2-5d79-442e-b016-d91ee70e965e"
+}

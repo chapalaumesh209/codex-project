@@ -13,26 +13,7 @@
         "name": "ProvisionJoiner"
       }
     ],
-    "runtimeDependencies": [
-      {
-        "bindingType": "connection",
-        "bindingKey": "",
-        "bindingValues": {
-          "connectionId": {
-            "defaultValue": "ImplicitConnection",
-            "isExpression": false
-          }
-        },
-        "bindingMetadata": {
-          "activityName": "microsoft",
-          "bindingsVersion": "2.2",
-          "connector": "uipath-uipath-http",
-          "useConnectionService": "true"
-        },
-        "resourceKind": "Connection",
-        "resourceType": "uipath-uipath-http"
-      }
-    ],
+    "runtimeDependencies": [],
     "folders": [
       {
         "fullyQualifiedName": "solution_folder"
