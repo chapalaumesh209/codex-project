@@ -20,18 +20,24 @@ Identity conflicts require IT review. To recheck pending or failed work, open **
 
    ```json
    {
-     "Software Engineer": {
+     "*": {
        "entry_level": {
-         "microsoft_skus": ["aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"],
-         "outlook_plan": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
-         "teams_plan": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
-         "usage_location": "IN",
-         "jira_group": "approved-jira-group-id",
-         "github_team": "engineering"
+         "microsoft_skus": ["YOUR-MICROSOFT-SKU-GUID"],
+         "outlook_plan": "YOUR-OUTLOOK-PLAN-GUID",
+         "teams_plan": "YOUR-TEAMS-PLAN-GUID",
+         "usage_location": "IN"
+       },
+       "experienced": {
+         "microsoft_skus": ["YOUR-MICROSOFT-SKU-GUID"],
+         "outlook_plan": "YOUR-OUTLOOK-PLAN-GUID",
+         "teams_plan": "YOUR-TEAMS-PLAN-GUID",
+         "usage_location": "IN"
        }
      }
    }
    ```
+
+   The `"*"` entry is the default for any designation. You can add an exact designation key, such as `"Product Engineer"`, to override the default for that role. Exact designation policies take precedence. Replace the Microsoft GUID placeholders with IDs for subscriptions in your tenant.
 
    Omit `jira_group` or `github_team` where access is optional for the designation. Configure team and group permissions in the provider before using the bundle.
 

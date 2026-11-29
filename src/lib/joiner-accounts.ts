@@ -216,9 +216,10 @@ export async function confirmJoiner(
         const policies = policyMap.parse(
           JSON.parse(setting("ONBOARDING_ACCESS_POLICIES")),
         );
-        policy = Object.hasOwn(policies, employee.designation)
-          ? policies[employee.designation][details.experience]
-          : undefined;
+        const designationPolicy = Object.hasOwn(policies, employee.designation)
+          ? policies[employee.designation]
+          : policies["*"];
+        policy = designationPolicy?.[details.experience];
       } catch {
         throw new AppError(
           503,
