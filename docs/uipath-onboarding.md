@@ -38,6 +38,12 @@ Identity conflicts require IT review. To recheck pending or failed work, open **
 4. Add the provider credentials and IDs in the server’s secret store. See [the environment example](../.env.example). Microsoft Graph uses an Entra application with admin-consented user and license permissions, available SKU seats, and a tenant-verified corporate domain. IT must use its approved account activation and password reset process. The generated bootstrap password is discarded by OnboardFlow. Atlassian requires a SCIM-enabled directory and a group mapped to Jira product access. GitHub requires a token authorized to manage membership in the configured organization’s team, and a verified username supplied by HR. Enterprise Managed Users and identity-provider-managed team sync use their own provisioning paths.
 5. Use a designated test employee and sandbox provider groups for your first live run. Confirm the job in Orchestrator and compare the work-account statuses with each provider’s records.
 
+### Vercel Production settings
+
+The UiPath Orchestrator settings are `UIPATH_ORGANIZATION`, `UIPATH_TENANT`, `UIPATH_FOLDER_KEY`, `UIPATH_RELEASE_KEY`, `UIPATH_CLIENT_ID`, `UIPATH_CLIENT_SECRET`, and `UIPATH_CALLBACK_SECRET`. `UIPATH_ONBOARDING_ORG_ID` is different: it is the UUID of the authorized OnboardFlow organization in PostgreSQL, not a UiPath organization or tenant ID. Keep it limited to the organization approved for live provisioning.
+
+Account creation also requires the separate Microsoft Entra, Atlassian, and GitHub provider credentials and `ONBOARDING_ACCESS_POLICIES` from the environment example. Add these to the same Vercel project and Production target. Vercel applies environment changes to new deployments, so deploy again after changing them.
+
 ## Development sessions
 
 Use Entire for development checkpoints. The code repository is public. Use synthetic employee records in coding sessions and keep runtime HR audit data in OnboardFlow and UiPath.
