@@ -1,0 +1,5 @@
+SYNTHETIC DEMONSTRATION ONLY — no actual banking details or verification
+Account holder: Sri Lakshmi Technologies
+Account reference: 000012340001
+IFSC (synthetic, format-only): DEMO0000001
+This document is test evidence only and authorizes no payments.

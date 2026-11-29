@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-28T07:20:38.307Z",
+  "origin": "https://onboardflow-platform.vercel.app",
+  "checks": [
+    "Public registration page and protected API/MCP authentication",
+    "Public HTTPS OAuth discovery uses the stable origin",
+    "Live browser-session sign-in with a Secure HttpOnly cookie",
+    "Remote DCR, consent, PKCE and authenticated official SDK discovery of all 15 tools",
+    "Flagship Shiva onboarding, deterministic policy outputs, asset reservation and idempotency",
+    "Editable profile persistence, versioned reconciliation and private PDF download",
+    "Independent scoped employee portal and persistent private upload",
+    "Vendor agreement, masked banking data, explicit synthetic reviews, acceptance and scoped document access",
+    "Public signup accepts eight characters and creates a separate empty workspace with cross-organization access denied",
+    "OAuth revocation denies subsequent remote MCP requests"
+  ],
+  "entity_id": "0015f029-320e-44e0-a9df-a7172e764f67",
+  "vendor_id": "35ec4716-69fc-4df6-a4b2-d9f26f963f0a",
+  "organization_id": "ac1dff96-d7ae-48e3-ae2c-8c302aadd96f",
+  "claude_connection_verified": false
+}

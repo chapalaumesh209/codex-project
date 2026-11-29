@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-11-28T13:16:38.028Z",
+  "origin": "https://onboardflow-platform.vercel.app",
+  "checks": [
+    "Claude Code commands first, copy correctly, followed by or and connector setup; no alert banners",
+    "Both copyable Volopay employee and vendor demo prompts",
+    "Integration layout has no root overflow at 1440, 900 and 390 pixels",
+    "Personal path alone cannot access a portal",
+    "Employee invitation keeps its personal path and scoped company name after refresh",
+    "Vendor path, separate cached sessions and mismatched invitation rejection",
+    "Signing out of one portal leaves the other invitation scoped correctly",
+    "Legacy invitation links resolve to personal paths",
+    "Published signup uses an eight-character minimum and rejects seven"
+  ],
+  "page_errors": 0,
+  "runtime_commit": "f721a379e7a0e921d8aa2f3ff269961b3c021d23",
+  "deployment_id": "dpl_9ARrnuiYQJR7v9vKYVSf8ZT2AAnY",
+  "claude_connection_verified": false
+}

@@ -1,49 +1,56 @@
-# New joiner onboarding
+# OnboardFlow
 
-An authenticated HR webhook for OnboardFlow. An `employee.joined` event checks the active employee designation policy and starts the internal onboarding workflow. OnboardFlow applies the policy for each designation, including its application access and eligible onboarding steps.
+OnboardFlow manages employee onboarding from an approved HR profile through internal setup, employee self-service, and work-account provisioning. HR confirms the employee’s actual start. UiPath Maestro then runs the policy for their designation and experience, with separate status for Outlook, Teams, Jira, and GitHub.
 
-## Run the service
+- **Employee workspace** tracks profiles, formalities, documents, assets, internal access and provisioning history.
+- **UiPath Maestro** runs the [ProvisionJoiner Flow](automation/EmployeeOnboarding/ProvisionJoiner/ProvisionJoiner.flow) and records the Orchestrator job in the employee profile.
+- **Entire** records development checkpoints. Runtime employee data belongs in OnboardFlow and the authorized provider systems.
 
-Use Node.js 20 or later. Run `npm ci` and `npm test`. Set these values through your runtime’s secret store, then run `npm start`.
+Vendor onboarding and the previous MCP endpoints are disabled in this release. Database migrations preserve historical records.
 
-| Variable | Purpose |
-| --- | --- |
-| `HR_WEBHOOK_SECRET` | Shared signing secret of at least 32 characters. |
-| `ONBOARDFLOW_TOKEN` | Authorized bearer token for the OnboardFlow MCP server. |
-| `ONBOARDFLOW_URL` | HTTPS MCP endpoint. Defaults to the connected workspace endpoint. |
-| `PORT` | Listen port. Defaults to 3000. |
+For provisioning setup and deployment, see [Employee accounts with UiPath](docs/uipath-onboarding.md).
 
-Expose `POST /webhooks/hr` over HTTPS. Configure your HR system or an adapter to send the event only after HR confirms the employee has joined. Send `X-HR-Timestamp` as Unix seconds and `X-HR-Signature` as `sha256=<lowercase hex>`, computed with HMAC-SHA256 over the timestamp, a period, and the exact raw request body. Sign retries with a fresh timestamp. Requests outside the five-minute window are rejected.
+## Quick local setup
 
-```json
-{
-  "type": "employee.joined",
-  "employee_id": "synthetic-123",
-  "employee": {
-    "full_name": "Synthetic Joiner",
-    "designation": "Software Engineer",
-    "joining_date": "2026-11-29",
-    "location": "Remote",
-    "annual_ctc_minor": 120000000,
-    "compensation_approval_reference": "synthetic-only",
-    "personal_email": "joiner@example.invalid",
-    "phone": "+12025550100"
-  }
-}
+Requires Node.js 20.9+ (Node 22 recommended) and npm. Run commands from this repository directory.
+
+```sh
+npm ci
+npm run setup:local
+npm run db:start
 ```
 
-Use the HR system’s stable employment record ID, unique to this employment period. Keep the approved payload identical across delivery retries. Compensation is in INR paise. For real events, supply the actual compensation approval reference. Optional employee fields are `department`, `employment_type`, and `reporting_manager`.
+Keep PostgreSQL running in that terminal. In a second terminal:
 
-## Verify a run
+```sh
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
 
-- **200 recorded** returns the OnboardFlow workflow ID. Use `get_execution_history` with that ID to confirm each required step.
-- **422 needs_hr_review** identifies fields to correct before replaying.
-- **502 onboardflow_request_failed** indicates a failed provider request. Retry the same event with backoff and a fresh signature. If it persists, investigate access or idempotency conflicts before sending a changed payload.
+Open [the local application](http://localhost:3000). The synthetic owner email defaults to `owner@brightwave.example`. The seed script generates a random password and saves a development-only handoff at `.local/reviewer-credentials.txt` with owner-only file permissions. This file is ignored by Git and excluded from delivery archives. Authentication stores only a scrypt hash in PostgreSQL. You may instead set `SEED_OWNER_PASSWORD` to a strong secret before first seeding. Re-running seed does not reset passwords or duplicate data.
 
-Use OnboardFlow’s `retry_failed_operations` for recorded workflows with failed steps. It preserves successful steps and limits retries. Resolve blocked steps in the HR or IT system. For changes to a recorded employee, use OnboardFlow’s employee update operation.
+`db:start` launches genuine PostgreSQL using a bundled development binary; it is not an in-memory database. Data remains in `.local/postgres` after shutdown. The bundled development PostgreSQL package is a prerelease; production should use a managed stable PostgreSQL release. Docker is an alternative:
 
-The connected workspace covers its internal accounts. Add your identity provider or service integrations for required external mailboxes and other external applications. Verify those accounts in their provider records before marking onboarding complete.
+```sh
+# Set POSTGRES_PASSWORD securely in your shell, without committing it.
+docker compose up -d postgres
+# Update DATABASE_URL in .env to match, then migrate and seed.
+```
 
-## Entire checkpoints
+Do not use both PostgreSQL launch methods on port 55432. On a shared/public machine, remove the local credential handoff after retrieving it and provision individual accounts.
 
-Enable capture with `entire enable --agent codex --local --skip-push-sessions`. Run `entire status` to verify that checkpoint uploads are disabled. Use synthetic data in Codex sessions. The onboarding audit history lives in OnboardFlow.
+### Keep the local app running when Codex closes (macOS)
+
+After setup, migration and seed, stop any foreground `db:start` / `dev` processes, then run:
+
+```sh
+npm run local:start
+npm run local:status
+```
+
+This starts the app and persistent local PostgreSQL as a macOS background job independent of Codex. It survives closing or restarting Codex, but does not install an automatic login item; run `local:start` again after logging out or rebooting. Logs are in `.local/services.stdout.log` and `.local/services.stderr.log`. Stop both services with `npm run local:stop`. Do not combine this mode with Docker or another process using ports 3000/55432. Other operating systems can keep the two foreground terminals open.
+
+## Checks
+
+Run `npm run db:migrate` against a disposable database, start the app with `npm run dev`, then run `npm test` and `npm run test:browser`. Run `npm run build` to verify the production bundle. UiPath Flow checks are listed in the [provisioning guide](docs/uipath-onboarding.md).

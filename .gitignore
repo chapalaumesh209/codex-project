@@ -1,3 +1,11 @@
 node_modules/
-.env
-.env.*
+.next/
+.env*
+!.env.example
+.local/
+.vercel/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+.DS_Store

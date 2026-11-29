@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T04:17:02.836793+00:00",
+  "title": "Design System: OnboardFlow",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "displayName": "Operational Indigo",
+        "tonalRamp": [
+          "oklch(15.00% 0.23461 278.29)",
+          "oklch(26.43% 0.23461 278.29)",
+          "oklch(37.86% 0.23461 278.29)",
+          "oklch(49.29% 0.23461 278.29)",
+          "oklch(60.71% 0.23461 278.29)",
+          "oklch(72.14% 0.23461 278.29)",
+          "oklch(83.57% 0.23461 278.29)",
+          "oklch(95.00% 0.23461 278.29)"
+        ],
+        "role": "primary"
+      },
+      "primary-light": {
+        "displayName": "Pale Indigo",
+        "tonalRamp": [
+          "oklch(15.00% 0.02008 292.15)",
+          "oklch(26.43% 0.02008 292.15)",
+          "oklch(37.86% 0.02008 292.15)",
+          "oklch(49.29% 0.02008 292.15)",
+          "oklch(60.71% 0.02008 292.15)",
+          "oklch(72.14% 0.02008 292.15)",
+          "oklch(83.57% 0.02008 292.15)",
+          "oklch(95.00% 0.02008 292.15)"
+        ],
+        "role": "primary"
+      },
+      "primary-hover": {
+        "displayName": "Hover Indigo",
+        "tonalRamp": [
+          "oklch(15.00% 0.21901 277.88)",
+          "oklch(26.43% 0.21901 277.88)",
+          "oklch(37.86% 0.21901 277.88)",
+          "oklch(49.29% 0.21901 277.88)",
+          "oklch(60.71% 0.21901 277.88)",
+          "oklch(72.14% 0.21901 277.88)",
+          "oklch(83.57% 0.21901 277.88)",
+          "oklch(95.00% 0.21901 277.88)"
+        ],
+        "role": "primary"
+      },
+      "link": {
+        "displayName": "Link Indigo",
+        "tonalRamp": [
+          "oklch(15.00% 0.21250 279.02)",
+          "oklch(26.43% 0.21250 279.02)",
+          "oklch(37.86% 0.21250 279.02)",
+          "oklch(49.29% 0.21250 279.02)",
+          "oklch(60.71% 0.21250 279.02)",
+          "oklch(72.14% 0.21250 279.02)",
+          "oklch(83.57% 0.21250 279.02)",
+          "oklch(95.00% 0.21250 279.02)"
+        ],
+        "role": "primary"
+      },
+      "bg": {
+        "displayName": "White Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ],
+        "role": "neutral"
+      },
+      "canvas": {
+        "displayName": "Cool Canvas",
+        "tonalRamp": [
+          "oklch(15.00% 0.00286 264.54)",
+          "oklch(26.43% 0.00286 264.54)",
+          "oklch(37.86% 0.00286 264.54)",
+          "oklch(49.29% 0.00286 264.54)",
+          "oklch(60.71% 0.00286 264.54)",
+          "oklch(72.14% 0.00286 264.54)",
+          "oklch(83.57% 0.00286 264.54)",
+          "oklch(95.00% 0.00286 264.54)"
+        ],
+        "role": "neutral"
+      },
+      "text": {
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.02731 257.53)",
+          "oklch(26.43% 0.02731 257.53)",
+          "oklch(37.86% 0.02731 257.53)",
+          "oklch(49.29% 0.02731 257.53)",
+          "oklch(60.71% 0.02731 257.53)",
+          "oklch(72.14% 0.02731 257.53)",
+          "oklch(83.57% 0.02731 257.53)",
+          "oklch(95.00% 0.02731 257.53)"
+        ],
+        "role": "neutral"
+      },
+      "muted": {
+        "displayName": "Slate",
+        "tonalRamp": [
+          "oklch(15.00% 0.02467 259.19)",
+          "oklch(26.43% 0.02467 259.19)",
+          "oklch(37.86% 0.02467 259.19)",
+          "oklch(49.29% 0.02467 259.19)",
+          "oklch(60.71% 0.02467 259.19)",
+          "oklch(72.14% 0.02467 259.19)",
+          "oklch(83.57% 0.02467 259.19)",
+          "oklch(95.00% 0.02467 259.19)"
+        ],
+        "role": "neutral"
+      },
+      "border": {
+        "displayName": "Quiet Divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.00581 264.53)",
+          "oklch(26.43% 0.00581 264.53)",
+          "oklch(37.86% 0.00581 264.53)",
+          "oklch(49.29% 0.00581 264.53)",
+          "oklch(60.71% 0.00581 264.53)",
+          "oklch(72.14% 0.00581 264.53)",
+          "oklch(83.57% 0.00581 264.53)",
+          "oklch(95.00% 0.00581 264.53)"
+        ],
+        "role": "neutral"
+      },
+      "control-border": {
+        "displayName": "Control Stroke",
+        "tonalRamp": [
+          "oklch(15.00% 0.01175 264.51)",
+          "oklch(26.43% 0.01175 264.51)",
+          "oklch(37.86% 0.01175 264.51)",
+          "oklch(49.29% 0.01175 264.51)",
+          "oklch(60.71% 0.01175 264.51)",
+          "oklch(72.14% 0.01175 264.51)",
+          "oklch(83.57% 0.01175 264.51)",
+          "oklch(95.00% 0.01175 264.51)"
+        ],
+        "role": "neutral"
+      },
+      "secondary-border": {
+        "displayName": "Secondary Stroke",
+        "tonalRamp": [
+          "oklch(15.00% 0.00925 258.34)",
+          "oklch(26.43% 0.00925 258.34)",
+          "oklch(37.86% 0.00925 258.34)",
+          "oklch(49.29% 0.00925 258.34)",
+          "oklch(60.71% 0.00925 258.34)",
+          "oklch(72.14% 0.00925 258.34)",
+          "oklch(83.57% 0.00925 258.34)",
+          "oklch(95.00% 0.00925 258.34)"
+        ],
+        "role": "neutral"
+      },
+      "secondary-text": {
+        "displayName": "Secondary Label",
+        "tonalRamp": [
+          "oklch(15.00% 0.03440 260.17)",
+          "oklch(26.43% 0.03440 260.17)",
+          "oklch(37.86% 0.03440 260.17)",
+          "oklch(49.29% 0.03440 260.17)",
+          "oklch(60.71% 0.03440 260.17)",
+          "oklch(72.14% 0.03440 260.17)",
+          "oklch(83.57% 0.03440 260.17)",
+          "oklch(95.00% 0.03440 260.17)"
+        ],
+        "role": "neutral"
+      },
+      "secondary-hover-border": {
+        "displayName": "Secondary Hover Stroke",
+        "tonalRamp": [
+          "oklch(15.00% 0.01556 260.73)",
+          "oklch(26.43% 0.01556 260.73)",
+          "oklch(37.86% 0.01556 260.73)",
+          "oklch(49.29% 0.01556 260.73)",
+          "oklch(60.71% 0.01556 260.73)",
+          "oklch(72.14% 0.01556 260.73)",
+          "oklch(83.57% 0.01556 260.73)",
+          "oklch(95.00% 0.01556 260.73)"
+        ],
+        "role": "neutral"
+      },
+      "table-head": {
+        "displayName": "Table Header",
+        "tonalRamp": [
+          "oklch(15.00% 0.00264 286.35)",
+          "oklch(26.43% 0.00264 286.35)",
+          "oklch(37.86% 0.00264 286.35)",
+          "oklch(49.29% 0.00264 286.35)",
+          "oklch(60.71% 0.00264 286.35)",
+          "oklch(72.14% 0.00264 286.35)",
+          "oklch(83.57% 0.00264 286.35)",
+          "oklch(95.00% 0.00264 286.35)"
+        ],
+        "role": "neutral"
+      },
+      "table-row-border": {
+        "displayName": "Table Divider",
+        "tonalRamp": [
+          "oklch(15.00% 0.00577 264.53)",
+          "oklch(26.43% 0.00577 264.53)",
+          "oklch(37.86% 0.00577 264.53)",
+          "oklch(49.29% 0.00577 264.53)",
+          "oklch(60.71% 0.00577 264.53)",
+          "oklch(72.14% 0.00577 264.53)",
+          "oklch(83.57% 0.00577 264.53)",
+          "oklch(95.00% 0.00577 264.53)"
+        ],
+        "role": "neutral"
+      },
+      "table-row-hover": {
+        "displayName": "Table Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.00263 286.35)",
+          "oklch(26.43% 0.00263 286.35)",
+          "oklch(37.86% 0.00263 286.35)",
+          "oklch(49.29% 0.00263 286.35)",
+          "oklch(60.71% 0.00263 286.35)",
+          "oklch(72.14% 0.00263 286.35)",
+          "oklch(83.57% 0.00263 286.35)",
+          "oklch(95.00% 0.00263 286.35)"
+        ],
+        "role": "neutral"
+      },
+      "nav-hover": {
+        "displayName": "Navigation Hover Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.00530 286.30)",
+          "oklch(26.43% 0.00530 286.30)",
+          "oklch(37.86% 0.00530 286.30)",
+          "oklch(49.29% 0.00530 286.30)",
+          "oklch(60.71% 0.00530 286.30)",
+          "oklch(72.14% 0.00530 286.30)",
+          "oklch(83.57% 0.00530 286.30)",
+          "oklch(95.00% 0.00530 286.30)"
+        ],
+        "role": "neutral"
+      },
+      "nav-hover-text": {
+        "displayName": "Navigation Hover Label",
+        "tonalRamp": [
+          "oklch(15.00% 0.02855 262.89)",
+          "oklch(26.43% 0.02855 262.89)",
+          "oklch(37.86% 0.02855 262.89)",
+          "oklch(49.29% 0.02855 262.89)",
+          "oklch(60.71% 0.02855 262.89)",
+          "oklch(72.14% 0.02855 262.89)",
+          "oklch(83.57% 0.02855 262.89)",
+          "oklch(95.00% 0.02855 262.89)"
+        ],
+        "role": "neutral"
+      },
+      "nav-selected-text": {
+        "displayName": "Selected Indigo Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.21908 279.84)",
+          "oklch(26.43% 0.21908 279.84)",
+          "oklch(37.86% 0.21908 279.84)",
+          "oklch(49.29% 0.21908 279.84)",
+          "oklch(60.71% 0.21908 279.84)",
+          "oklch(72.14% 0.21908 279.84)",
+          "oklch(83.57% 0.21908 279.84)",
+          "oklch(95.00% 0.21908 279.84)"
+        ],
+        "role": "primary"
+      },
+      "focus": {
+        "displayName": "Focus Lavender",
+        "tonalRamp": [
+          "oklch(15.00% 0.12766 285.48)",
+          "oklch(26.43% 0.12766 285.48)",
+          "oklch(37.86% 0.12766 285.48)",
+          "oklch(49.29% 0.12766 285.48)",
+          "oklch(60.71% 0.12766 285.48)",
+          "oklch(72.14% 0.12766 285.48)",
+          "oklch(83.57% 0.12766 285.48)",
+          "oklch(95.00% 0.12766 285.48)"
+        ],
+        "role": "primary"
+      },
+      "success": {
+        "displayName": "Completion Green",
+        "tonalRamp": [
+          "oklch(15.00% 0.10925 161.84)",
+          "oklch(26.43% 0.10925 161.84)",
+          "oklch(37.86% 0.10925 161.84)",
+          "oklch(49.29% 0.10925 161.84)",
+          "oklch(60.71% 0.10925 161.84)",
+          "oklch(72.14% 0.10925 161.84)",
+          "oklch(83.57% 0.10925 161.84)",
+          "oklch(95.00% 0.10925 161.84)"
+        ]
+      },
+      "success-surface": {
+        "displayName": "Completion Green Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.01653 162.75)",
+          "oklch(26.43% 0.01653 162.75)",
+          "oklch(37.86% 0.01653 162.75)",
+          "oklch(49.29% 0.01653 162.75)",
+          "oklch(60.71% 0.01653 162.75)",
+          "oklch(72.14% 0.01653 162.75)",
+          "oklch(83.57% 0.01653 162.75)",
+          "oklch(95.00% 0.01653 162.75)"
+        ]
+      },
+      "warning": {
+        "displayName": "Attention Amber",
+        "tonalRamp": [
+          "oklch(15.00% 0.11649 60.99)",
+          "oklch(26.43% 0.11649 60.99)",
+          "oklch(37.86% 0.11649 60.99)",
+          "oklch(49.29% 0.11649 60.99)",
+          "oklch(60.71% 0.11649 60.99)",
+          "oklch(72.14% 0.11649 60.99)",
+          "oklch(83.57% 0.11649 60.99)",
+          "oklch(95.00% 0.11649 60.99)"
+        ]
+      },
+      "warning-surface": {
+        "displayName": "Attention Amber Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.02367 79.75)",
+          "oklch(26.43% 0.02367 79.75)",
+          "oklch(37.86% 0.02367 79.75)",
+          "oklch(49.29% 0.02367 79.75)",
+          "oklch(60.71% 0.02367 79.75)",
+          "oklch(72.14% 0.02367 79.75)",
+          "oklch(83.57% 0.02367 79.75)",
+          "oklch(95.00% 0.02367 79.75)"
+        ]
+      },
+      "error": {
+        "displayName": "Error Red",
+        "tonalRamp": [
+          "oklch(15.00% 0.17916 20.66)",
+          "oklch(26.43% 0.17916 20.66)",
+          "oklch(37.86% 0.17916 20.66)",
+          "oklch(49.29% 0.17916 20.66)",
+          "oklch(60.71% 0.17916 20.66)",
+          "oklch(72.14% 0.17916 20.66)",
+          "oklch(83.57% 0.17916 20.66)",
+          "oklch(95.00% 0.17916 20.66)"
+        ]
+      },
+      "error-surface": {
+        "displayName": "Error Red Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.01989 5.98)",
+          "oklch(26.43% 0.01989 5.98)",
+          "oklch(37.86% 0.01989 5.98)",
+          "oklch(49.29% 0.01989 5.98)",
+          "oklch(60.71% 0.01989 5.98)",
+          "oklch(72.14% 0.01989 5.98)",
+          "oklch(83.57% 0.01989 5.98)",
+          "oklch(95.00% 0.01989 5.98)"
+        ]
+      },
+      "neutral-surface": {
+        "displayName": "Neutral Status Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.00544 274.96)",
+          "oklch(26.43% 0.00544 274.96)",
+          "oklch(37.86% 0.00544 274.96)",
+          "oklch(49.29% 0.00544 274.96)",
+          "oklch(60.71% 0.00544 274.96)",
+          "oklch(72.14% 0.00544 274.96)",
+          "oklch(83.57% 0.00544 274.96)",
+          "oklch(95.00% 0.00544 274.96)"
+        ],
+        "role": "neutral"
+      },
+      "neutral-text": {
+        "displayName": "Neutral Status Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.02936 265.34)",
+          "oklch(26.43% 0.02936 265.34)",
+          "oklch(37.86% 0.02936 265.34)",
+          "oklch(49.29% 0.02936 265.34)",
+          "oklch(60.71% 0.02936 265.34)",
+          "oklch(72.14% 0.02936 265.34)",
+          "oklch(83.57% 0.02936 265.34)",
+          "oklch(95.00% 0.02936 265.34)"
+        ],
+        "role": "neutral"
+      },
+      "impact-surface": {
+        "displayName": "Impact Lavender",
+        "tonalRamp": [
+          "oklch(15.00% 0.01473 294.47)",
+          "oklch(26.43% 0.01473 294.47)",
+          "oklch(37.86% 0.01473 294.47)",
+          "oklch(49.29% 0.01473 294.47)",
+          "oklch(60.71% 0.01473 294.47)",
+          "oklch(72.14% 0.01473 294.47)",
+          "oklch(83.57% 0.01473 294.47)",
+          "oklch(95.00% 0.01473 294.47)"
+        ],
+        "role": "primary"
+      },
+      "impact-border": {
+        "displayName": "Impact Lavender Border",
+        "tonalRamp": [
+          "oklch(15.00% 0.05062 291.54)",
+          "oklch(26.43% 0.05062 291.54)",
+          "oklch(37.86% 0.05062 291.54)",
+          "oklch(49.29% 0.05062 291.54)",
+          "oklch(60.71% 0.05062 291.54)",
+          "oklch(72.14% 0.05062 291.54)",
+          "oklch(83.57% 0.05062 291.54)",
+          "oklch(95.00% 0.05062 291.54)"
+        ],
+        "role": "primary"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Authentication-story heading; not the default workspace title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Workspace page heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Compact panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Fields, controls and compact content."
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "Dates and supporting descriptions."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Measured counts; use tabular numerals."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "functional-loading-spinner",
+        "value": "spin 1s linear infinite",
+        "purpose": "Only the pending-work indicator; @keyframes spin { to { transform: rotate(360deg); } }. Disable with prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-screen-min",
+        "value": "1600px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1250px"
+      },
+      {
+        "name": "stacked-columns-max",
+        "value": "1050px"
+      },
+      {
+        "name": "narrow-screen-max",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Execute or advance the primary operation; static hover and keyboard focus.",
+      "html": "<button class=\"ds-button-primary\">Preview changes</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:6px;padding:10px 15px;min-height:40px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;font-weight:550;line-height:1.3;white-space:nowrap;cursor:pointer;background:var(--primary,#635bff);color:#fff}.ds-button-primary:hover{background:#5148de}.ds-button-primary:focus-visible{outline:3px solid #aaa5ff;outline-offset:3px}.ds-button-primary:disabled{opacity:.6;cursor:wait}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancel, inspect, or navigate without competing with the primary action.",
+      "html": "<button class=\"ds-button-secondary\">Cancel</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:6px;padding:10px 15px;min-height:40px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;font-weight:550;line-height:1.3;white-space:nowrap;cursor:pointer;background:#fff;color:#354052;border-color:#dce0e6}.ds-button-secondary:hover{background:var(--canvas,#f8f9fb);border-color:#bac0ca}.ds-button-secondary:focus-visible{outline:3px solid #aaa5ff;outline-offset:3px}.ds-button-secondary:disabled{opacity:.6;cursor:wait}"
+    },
+    {
+      "name": "Labeled Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Persistent label above a compact field with visible keyboard focus.",
+      "html": "<label class=\"ds-field\">Work location<input class=\"ds-input\" type=\"text\" value=\"Bengaluru\" /></label>",
+      "css": ".ds-field{display:block;max-width:360px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;font-weight:550;line-height:1.4;color:var(--text,#202936);margin-bottom:20px}.ds-input{display:block;width:100%;border:1px solid #d9dde5;border-radius:6px;background:#fff;color:var(--text,#202936);padding:10px 12px;min-height:42px;margin-top:8px;line-height:1.4;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;font-weight:400;caret-color:var(--primary,#635bff)}.ds-input::placeholder{color:#737b88;opacity:1}.ds-input:focus-visible{outline:3px solid #aaa5ff;outline-offset:3px}"
+    },
+    {
+      "name": "Workspace Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-item",
+      "description": "Readable labels, line icons and a quiet indigo selected state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example workspace navigation\"><a class=\"ds-nav-item ds-nav-selected\" href=\"#overview\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg><span>Overview</span></a><a class=\"ds-nav-item\" href=\"#employees\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg><span>Employees</span></a></nav>",
+      "css": ".ds-nav{width:200px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}.ds-nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:14px;color:var(--muted,#626b79);line-height:1.3;margin-bottom:3px;border-radius:5px;text-decoration:none}.ds-nav-item:hover{background:#f6f6fa;color:#313948}.ds-nav-item.ds-nav-selected{background:var(--primary-light,#f2f0ff);color:#5748df;font-weight:600}.ds-nav-item:focus-visible{outline:3px solid #aaa5ff;outline-offset:3px}@media(max-width:760px){.ds-nav{display:flex;width:auto;gap:4px;overflow-x:auto}.ds-nav-item{padding:8px 10px;white-space:nowrap;font-size:13px;margin:0}}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "status-good",
+      "description": "Text states use green, amber, red or neutral; color never replaces the label.",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-badge ds-good\">Completed</span><span class=\"ds-badge ds-warn\">Waiting For Information</span><span class=\"ds-badge ds-bad\">Rejected</span><span class=\"ds-badge ds-neutral\">Pending</span></div>",
+      "css": ".ds-status-row{display:flex;gap:8px;flex-wrap:wrap}.ds-badge{display:inline-flex;align-items:center;border:1px solid transparent;border-radius:4px;padding:3px 7px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:12px;line-height:1.3;font-weight:550;white-space:normal;max-width:240px}.ds-good{background:#eaf7f0;color:var(--success,#147d56)}.ds-warn{background:#fff5e5;color:var(--warning,#925100)}.ds-bad{background:#ffedf0;color:var(--error,#b42335)}.ds-neutral{background:#f0f1f5;color:#535b6c}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat white container with a thin border, compact title and supporting context.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-title\"><h2>Recent onboardings</h2><p>Real records. Live execution state.</p></div></section>",
+      "css": ".ds-panel{background:#fff;border:1px solid var(--border,#e5e7eb);border-radius:var(--radius,8px);min-width:0;overflow:hidden;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:var(--text,#202936)}.ds-panel-title{padding:20px 22px}.ds-panel-title h2{margin:0;font-size:16px;letter-spacing:-.01em;font-weight:650}.ds-panel-title p{color:var(--muted,#626b79);font-size:13px;line-height:1.6;margin:5px 0 0}"
+    },
+    {
+      "name": "Setup Progress",
+      "kind": "custom",
+      "refersTo": "setup-progress",
+      "description": "Thin static progress bar paired with its exact numeric percentage.",
+      "html": "<span class=\"ds-progress-wrap\"><span class=\"ds-progress\" role=\"progressbar\" aria-label=\"Setup progress\" aria-valuenow=\"75\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span></span></span><span>75%</span></span>",
+      "css": ".ds-progress-wrap{display:flex;align-items:center;gap:8px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted,#626b79)}.ds-progress{height:5px;width:70px;background:#eeedf5;border-radius:3px;display:block;overflow:hidden}.ds-progress>span{display:block;height:100%;width:75%;background:var(--primary,#635bff);border-radius:3px}"
+    },
+    {
+      "name": "Edit Impact Preview",
+      "kind": "custom",
+      "refersTo": "impact-preview",
+      "description": "Administrator preview of affected operations before save and reconciliation.",
+      "html": "<section class=\"ds-impact\"><h3>These operations will be reconciled</h3><ul><li>Generate Documents</li><li>Schedule Orientation</li><li>Setup Payroll</li><li>Create Notification</li></ul><p>Review the affected operations before saving this revision.</p></section>",
+      "css": ".ds-impact{padding:20px;border:1px solid #dcd7fc;background:#f6f4ff;border-radius:6px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:var(--text,#202936)}.ds-impact h3{margin:0 0 12px;font-size:15px;font-weight:650}.ds-impact ul{columns:2;line-height:1.8;font-size:14px;padding-left:20px}.ds-impact p{font-size:13px;line-height:1.6;color:#63587f;margin:0}@media(max-width:760px){.ds-impact ul{columns:1}}"
+    },
+    {
+      "name": "Profile Table",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Compact profile row with narrow-screen priority for identity, setup progress and status.",
+      "html": "<div class=\"ds-table-scroll\"><table class=\"ds-profile-table\"><thead><tr><th>Profile</th><th>Role / category</th><th>Setup progress</th><th>Status</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"ds-profile-link\" href=\"#profile\"><span class=\"ds-initials\">EE</span><span><strong>Example Employee</strong><small>Example profile</small></span></a></td><td>Product Engineer</td><td><span class=\"ds-table-progress\"><span class=\"ds-table-bar\"><span></span></span><span>75%</span></span></td><td><span class=\"ds-table-status\">Waiting For Information</span></td><td>MCP</td></tr></tbody></table></div>",
+      "css": ".ds-table-scroll{overflow:auto}.ds-profile-table{width:100%;border-collapse:collapse;text-align:left;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:14px;color:var(--text,#202936)}.ds-profile-table th{color:var(--muted,#626b79);font-size:12px;font-weight:550;white-space:nowrap;background:#fbfbfd;padding:11px 20px;border-top:1px solid var(--border,#e5e7eb);border-bottom:1px solid var(--border,#e5e7eb)}.ds-profile-table td{padding:17px 20px;border-bottom:1px solid #eef0f4;vertical-align:middle}.ds-profile-table tbody tr:hover{background:#fdfdff}.ds-profile-link{display:flex;align-items:center;gap:10px;min-width:145px;color:inherit;text-decoration:none}.ds-profile-link:focus-visible{outline:3px solid #aaa5ff;outline-offset:3px}.ds-profile-link strong{font-weight:600;font-size:14px}.ds-profile-link small{display:block;font-size:12px;color:var(--muted,#626b79);margin-top:4px}.ds-initials{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:#eeedff;color:#6658b0;font-size:13px;font-weight:600;border-radius:7px;flex-shrink:0}.ds-table-progress{display:flex;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted,#626b79)}.ds-table-bar{height:5px;width:70px;background:#eeedf5;border-radius:3px;display:block;overflow:hidden}.ds-table-bar>span{display:block;height:100%;width:75%;background:var(--primary,#635bff);border-radius:3px}.ds-table-status{display:inline-flex;border:1px solid transparent;border-radius:4px;padding:3px 7px;background:#fff5e5;color:var(--warning,#925100);font-size:12px;line-height:1.3;font-weight:550;white-space:normal;max-width:240px}@media(max-width:760px){.ds-profile-table{table-layout:fixed}.ds-profile-table th,.ds-profile-table td{padding:14px 10px}.ds-profile-table th{white-space:normal;line-height:1.4;overflow-wrap:normal}.ds-profile-table th:nth-child(2),.ds-profile-table td:nth-child(2),.ds-profile-table th:nth-child(5),.ds-profile-table td:nth-child(5){display:none}.ds-profile-table th:first-child{width:45%}.ds-profile-table th:nth-child(3){width:20%}.ds-profile-table th:nth-child(4){width:35%}.ds-profile-link{min-width:0;gap:7px;align-items:flex-start}.ds-profile-link>span:last-child{min-width:0;overflow-wrap:anywhere}.ds-profile-link strong{font-size:13px}.ds-profile-link small{font-size:11px}.ds-initials{width:26px;height:28px;font-size:11px}.ds-table-progress{flex-direction:column;align-items:flex-start;gap:5px}.ds-table-bar{width:38px}.ds-table-status{font-size:11px;max-width:105px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Clear operational state",
+    "overview": "OnboardFlow is a restrained enterprise operations workspace. White surfaces sit on an off-white canvas; compact tables, clear labels and a single indigo accent support scanning real profiles, progress and execution status. This phrase describes the user's fixed visual brief rather than an additional creative concept.\n\nThe visual language is practical and quiet. Use familiar controls, explicit text and visible keyboard focus. Keep automated setup, overall onboarding and outstanding formalities distinct so a successful internal operation does not imply every obligation is complete. Decorative gradients, imagery and unnecessary motion are outside the confirmed brief; the functional loading indicator is a narrow exception and respects reduced-motion preferences.",
+    "keyCharacteristics": [
+      "Compact, legible enterprise surfaces.",
+      "Indigo actions and selected states on white and off-white.",
+      "Textual status supported by semantic color.",
+      "Responsive layouts that preserve profile, progress and status visibility.",
+      "Concrete impact previews before persisted reconciliation."
+    ],
+    "rules": [
+      {
+        "name": "The Explicit State Rule",
+        "body": "Pair status color with a readable status label; preserve the distinction between internal execution and outstanding formalities.",
+        "section": "colors"
+      },
+      {
+        "name": "The Operational Hierarchy Rule",
+        "body": "Reserve large numeric emphasis for measured counts; keep ordinary workspace titles compact and supporting labels subordinate.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use borders and tonal separation for hierarchy; do not add decorative shadows, gradients or floating layers to ordinary panels.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use white surfaces and the off-white canvas with indigo reserved for actions, selection and progress.",
+      "**Do** keep profile identity, progress and readable status together on narrow screens.",
+      "**Do** pair semantic color with the precise stored status label.",
+      "**Do** keep automated setup and remaining formalities visibly distinct.",
+      "**Do** use compact controls, explicit field labels and visible keyboard focus.",
+      "**Do** preview administrator edit impacts and display persisted reconciliation and document versions.",
+      "**Do** bound long execution feeds and preserve access to full history.",
+      "**Do** respect reduced-motion preferences for the functional loading indicator."
+    ],
+    "donts": [
+      "**Don't** add gradients, decorative imagery, unnecessary animation or decorative shadows.",
+      "**Don't** turn an internal completion state into a claim of external provisioning or verification.",
+      "**Don't** hide profile status on narrow screens or force ordinary profile tables to widen the page.",
+      "**Don't** use color alone to communicate success, warning or failure.",
+      "**Don't** claim Inter is bundled or a route was visually verified without evidence.",
+      "**Don't** treat an implementation mismatch as an approved design-system pattern."
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "ProvisionJoiner",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "6e2ac0c2-4419-4a51-aeb9-ed56a02017ca",
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "ProvisionJoiner"
+    },
+    "locks": [],
+    "key": "a0876195-d0d6-496a-af68-a33852234772",
+    "files": []
+  }
+}

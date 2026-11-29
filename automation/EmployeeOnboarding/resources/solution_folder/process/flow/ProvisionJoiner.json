@@ -1,0 +1,38 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "ProvisionJoiner",
+    "kind": "process",
+    "type": "flow",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "6e2ac0c2-4419-4a51-aeb9-ed56a02017ca",
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "ProvisionJoiner"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Flow",
+      "name": "ProvisionJoiner",
+      "package": {
+        "key": "a0876195-d0d6-496a-af68-a33852234772"
+      },
+      "inputArguments": "{}",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "bb4d3452-5084-460a-b0b6-afcfde9b27de",
+    "files": []
+  }
+}

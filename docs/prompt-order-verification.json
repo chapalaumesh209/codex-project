@@ -1,0 +1,25 @@
+{
+  "verified_at": "2026-11-28T13:20:59.505Z",
+  "origin": "https://onboardflow-platform.vercel.app",
+  "order": [
+    "Connect with Claude Code",
+    "Employee test prompt",
+    "Vendor test prompt",
+    "or",
+    "Claude, Codex & MCP"
+  ],
+  "prompt_count": 2,
+  "copy_buttons_match_displayed_prompts": true,
+  "workspace_settings_link": true,
+  "widths": [
+    1440,
+    900,
+    390
+  ],
+  "root_overflow": false,
+  "page_errors": 0,
+  "runtime_commit": "1f38e4e856aab545cfc50f7f44131c8279a4d629",
+  "deployment_id": "dpl_7hWppzwYLBj2rd2D9UCFGK3HCeD7",
+  "typecheck": "passed",
+  "production_build": "passed"
+}

@@ -1,0 +1,93 @@
+{
+  "verified_date": "2026-11-28",
+  "timezone": "Asia/Kolkata",
+  "node": "20.20.2",
+  "next": "16.4.6",
+  "mcp_sdk": "2.4.0",
+  "postgresql": "19.0 (bundled development prerelease)",
+  "checks": {
+    "typecheck": "passed",
+    "backend_http_oauth_mcp": {
+      "passed": 43,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 13,
+      "failed": 0
+    },
+    "production_build": "passed",
+    "local_production_https_smoke": {
+      "passed": 9,
+      "failed": 0,
+      "overlaps_backend_suite": true,
+      "note": "Recorded before the sign-in redirect correction; not rerun for that correction."
+    },
+    "production_browser_capture": {
+      "page_errors": 0,
+      "mobile_no_root_overflow": true,
+      "first_profile_status_in_viewport": true
+    },
+    "browser_sign_in_regression": {
+      "passed": 5,
+      "failed": 0,
+      "actual_demo_account_login_and_refresh_verified_on": [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+      ]
+    },
+    "github_ci": "passed",
+    "public_https_oauth_mcp": {
+      "passed": 10,
+      "failed": 0,
+      "origin": "https://onboardflow-platform.vercel.app",
+      "evidence": "public-acceptance.json"
+    },
+    "supabase_postgres": {
+      "verified": true,
+      "version": "17",
+      "region": "ap-south-1",
+      "restricted_runtime_role": true,
+      "strict_tls": true
+    },
+    "public_browser": {
+      "passed": true,
+      "page_errors": 0,
+      "evidence": "public-browser-acceptance.json"
+    },
+    "personal_portal_update": {
+      "local": "passed",
+      "backend": 43,
+      "browser": 13,
+      "typecheck": "passed",
+      "production_build": "passed",
+      "public": "passed",
+      "evidence": "portal-and-integration-verification.json"
+    },
+    "claude_code_first_ui": {
+      "verified": true,
+      "copyable_commands": true,
+      "connector_alternative_after_or": true,
+      "alert_banners_removed": true,
+      "errors": "plain inline text",
+      "no_root_overflow_at": [
+        1440,
+        900,
+        390
+      ],
+      "page_errors": 0,
+      "actual_claude_connection": false
+    },
+    "runtime_github_ci": {
+      "passed": true,
+      "commit": "f721a379e7a0e921d8aa2f3ff269961b3c021d23",
+      "run": "https://github.com/chapalaumesh209/onboardflow/actions/runs/46148719923"
+    }
+  },
+  "unverified": [
+    "real_Claude_account_connection",
+    "Claude_natural_language_acceptance",
+    "Docker_image_runtime",
+    "Git_to_Vercel_auto_deployment"
+  ],
+  "visual_review": "Listed mobile state visibility, header wrapping and dev badge fixes resolved; no whole-application visual audit claimed."
+}

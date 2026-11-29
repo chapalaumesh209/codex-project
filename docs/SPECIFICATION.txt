@@ -1,0 +1,2680 @@
+# Build OnboardFlow — Autonomous Employee & Vendor Onboarding Platform
+
+## 1. Role and Objective
+
+Act as a senior full-stack software engineer, enterprise software architect, business process automation specialist, MCP integration engineer, product designer, database architect and SaaS founder.
+
+Build a complete, functional, publicly deployable SaaS MVP named **OnboardFlow** from scratch.
+
+The product is being developed for a Product & Tech interview assignment at Volopay.
+
+The objective is to demonstrate how organizations can execute complete employee and vendor onboarding workflows using natural-language instructions provided through Claude or Codex, connected to the application using Model Context Protocol (MCP).
+
+Do not build another onboarding checklist or task management application.
+
+Build an actual business process execution platform that automatically performs organizational onboarding operations with minimal or zero routine manual intervention.
+
+The application must be independently useful, commercially viable and capable of operating after the external AI conversation ends.
+
+---
+
+## 2. Product Identity
+
+**Product name:** OnboardFlow
+
+**Tagline:** One prompt. Complete onboarding.
+
+**Alternative tagline:** From selected to onboarded, automatically.
+
+**Product category:** Conversational business process automation and organizational onboarding platform.
+
+**Core value proposition:**
+
+Convert natural-language instructions and submitted documents into complete, executable organizational onboarding workflows without requiring HR, IT, Finance or Procurement teams to manually perform every routine operation.
+
+**Target customers:**
+
+- Small and medium-sized businesses
+- IT service companies
+- Recruitment agencies
+- Staffing companies
+- HR outsourcing companies
+- Procurement teams
+- Startups
+- Organizations with frequent employee or vendor onboarding
+
+OnboardFlow must be an independent SaaS business.
+
+Volopay is a potential future integration partner, not a required dependency.
+
+---
+
+## 3. Business Problem
+
+Organizations spend significant administrative effort onboarding employees and vendors.
+
+### Employee onboarding challenges
+
+After a candidate is selected, HR teams must:
+
+- Create employee records.
+- Collect personal and professional documents.
+- Enter employee details into different systems.
+- Prepare offer and joining documents.
+- Assign departments and reporting managers.
+- Coordinate laptop allocation.
+- Create company accounts.
+- Configure application permissions.
+- Prepare payroll records.
+- Schedule orientation.
+- Communicate joining instructions.
+
+These operations frequently involve multiple departments, repetitive data entry, emails and manual follow-ups.
+
+### Vendor onboarding challenges
+
+When an organization selects a vendor, procurement and finance teams must:
+
+- Collect vendor documents.
+- Extract business information.
+- Populate vendor registration forms.
+- Check mandatory fields.
+- Detect duplicate vendors.
+- Review tax details.
+- Review banking information.
+- Assign vendor categories.
+- Configure payment terms.
+- Prepare agreements.
+- Create vendor records.
+- Activate eligible vendors.
+
+OnboardFlow should automate routine operations using external AI reasoning and deterministic application workflows.
+
+---
+
+## 4. Mandatory Assignment Requirements
+
+### 4.1 Work from Claude
+
+Users must be able to type a natural-language instruction directly in Claude.
+
+Claude must connect to OnboardFlow through a real remote MCP server.
+
+Claude must invoke actual MCP tools that create, modify and execute real organizational workflows.
+
+Do not simulate MCP tool calls.
+
+Codex compatibility is desirable, but a successfully tested Claude connection is mandatory.
+
+### 4.2 Create Something Real
+
+A natural-language instruction must create actual persistent records, including:
+
+- Employee or vendor profile
+- Onboarding workflow
+- Generated documents
+- Asset reservation
+- Internal account and access records
+- Payroll setup records
+- Orientation schedules
+- Notifications
+- Execution history
+- Personalized onboarding portal
+
+These records must be stored in the database.
+
+### 4.3 Human Editing
+
+An authorized human must be able to open the application, inspect what Claude created, edit permitted information and save changes.
+
+Human editing must be available but should not be required for every successful routine operation.
+
+Changes affecting downstream operations must trigger revalidation and appropriate workflow reconciliation.
+
+### 4.4 Public Deployment
+
+The application must be available through a public HTTPS URL.
+
+The MCP server must be remotely accessible.
+
+Reviewers must be able to connect Claude and test the workflow independently.
+
+### 4.5 No AI Inside the Application
+
+The application must contain:
+
+- No OpenAI API keys.
+- No Anthropic API keys.
+- No Gemini API keys.
+- No OpenRouter API keys.
+- No internal LLM.
+- No AI inference endpoint.
+- No embedded AI agent.
+- No AI-powered background worker.
+
+Claude or Codex performs natural-language understanding, document interpretation and reasoning externally.
+
+OnboardFlow performs:
+
+- Validation
+- Database operations
+- Workflow execution
+- Policy enforcement
+- Document template generation
+- Access management
+- Asset reservation
+- Notifications
+- Scheduling
+- Audit logging
+
+Use ordinary deterministic programming for all internal operations.
+
+AI coding assistants may be used during development.
+
+### 4.6 Independent Application Operation
+
+After Claude closes, the application must continue operating.
+
+Users must still be able to:
+
+- Access onboarding records.
+- Edit employee and vendor information.
+- Upload documents.
+- View generated documents.
+- Manage assets.
+- Manage internal permissions.
+- Review payroll setup records.
+- Access onboarding portals.
+- View notification history.
+- Retry failed deterministic operations.
+- Review completed workflows.
+
+---
+
+## 5. Core Automation Principle
+
+OnboardFlow must not simply create pending tasks such as:
+
+- Allocate laptop.
+- Create company email.
+- Configure payroll.
+- Generate documents.
+- Schedule orientation.
+
+Instead, where capabilities exist, the workflow engine must execute the corresponding operation.
+
+For example:
+
+Incorrect implementation:
+
+Create a task named "Allocate laptop" and wait for IT to complete it.
+
+Correct implementation:
+
+Query available laptops from inventory, select an eligible laptop using organizational policy, reserve it for the employee, update the inventory and record the allocation result.
+
+Incorrect implementation:
+
+Create a task named "Generate joining letter."
+
+Correct implementation:
+
+Retrieve the approved organization document template, populate employee details, generate the actual document and store it in the employee's document library.
+
+Incorrect implementation:
+
+Mark payroll setup completed without creating a payroll record.
+
+Correct implementation:
+
+Create an actual internal payroll setup record using the approved compensation information and store its reference in the employee profile.
+
+The system must distinguish between:
+
+- Successfully executed operations
+- Pending external dependencies
+- Missing information
+- Human approval required
+- Employee or vendor action required
+- Failed operations
+- Unsupported integrations
+
+Never mark an operation completed unless its intended action was genuinely performed.
+
+Aim for zero routine administrative intervention, not the elimination of legally or operationally necessary consent and approvals.
+
+---
+
+## 6. Recommended Technology Stack
+
+### Frontend
+
+- Next.js with App Router
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- React Hook Form
+- Zod
+- Recharts where appropriate
+
+### Backend
+
+- Next.js server-side route handlers
+- TypeScript
+- Modular service-layer architecture
+- Deterministic workflow execution engine
+- Zod request validation
+
+### Database
+
+- Supabase PostgreSQL
+- Supabase Auth
+- Supabase Storage
+- Row Level Security
+- Database migrations
+- Seed scripts
+
+### MCP
+
+- Official Model Context Protocol TypeScript SDK
+- Remote Streamable HTTP transport
+- Secure authentication
+- Structured tool input and output schemas
+- Authenticated access to organization resources
+
+Verify the current official MCP SDK and Claude connector documentation before implementation.
+
+Do not assume that a custom bearer-token mechanism will automatically work with every Claude client.
+
+Test the actual Claude connection early in development.
+
+### Document Generation
+
+Use an appropriate deterministic PDF or document-generation library.
+
+Generate documents using approved templates and structured data.
+
+### Notifications
+
+Support:
+
+- Internal application notifications
+- Optional external email delivery using a standard transactional email provider
+
+External notification credentials are permitted because they are not AI inference credentials.
+
+### Deployment
+
+- Vercel for the web application and compatible server routes
+- Supabase for authentication, database and storage
+- Separate workflow or MCP hosting only if required by runtime constraints
+
+Avoid unnecessary microservices, Kubernetes, Redis and complex infrastructure for the assignment.
+
+---
+
+## 7. System Architecture
+
+Implement the following logical architecture:
+
+Claude / Codex
+
+→ Authenticated remote MCP server
+
+→ OnboardFlow service layer
+
+→ Organization policy engine
+
+→ Workflow execution engine
+
+→ Internal business modules and optional external integrations
+
+→ PostgreSQL database and private document storage
+
+→ Organization management portal
+
+→ Employee and vendor self-service portals
+
+The frontend and MCP server must use the same underlying business services.
+
+Do not maintain separate, inconsistent logic for MCP and web application operations.
+
+---
+
+## 8. UI/UX Design Requirements
+
+Use the supplied Volopay dashboard screenshot as the primary visual design reference.
+
+The application should have an enterprise-grade financial and business administration aesthetic.
+
+Do not copy Volopay's logo, proprietary branding or graphical assets.
+
+Create independent OnboardFlow branding.
+
+### Visual Design
+
+- White and off-white backgrounds
+- Purple or indigo primary accent
+- Subtle gray borders
+- Dark charcoal typography
+- Minimal shadows
+- Compact enterprise information density
+- Professional data tables
+- Consistent spacing
+- Clear status indicators
+- Restrained rounded corners
+- Responsive layouts
+
+### Design Tokens
+
+Use approximately:
+
+- Primary: #635BFF
+- Primary light: #F2F0FF
+- Main background: #FFFFFF
+- Secondary background: #F8F9FB
+- Primary text: #202936
+- Secondary text: #6B7280
+- Border: #E5E7EB
+- Success: #159A68
+- Warning: #D97706
+- Error: #DC3545
+
+Use Inter or a similar professional sans-serif font.
+
+### Avoid
+
+- Excessive gradients
+- Glassmorphism
+- Oversized cards
+- Neon colors
+- Generic chatbot interfaces
+- Decorative animations
+- Unnecessary illustrations
+- Unfinished or nonfunctional buttons
+
+### Main Layout
+
+Create:
+
+- Slim vertical navigation sidebar
+- Compact top navigation header
+- Main content area
+- Right-side quick action panel where appropriate
+- Organization switcher if multiple workspaces are supported
+- Notifications panel
+- User profile menu
+
+The product should look like an actual enterprise SaaS platform, not a hackathon prototype.
+
+---
+
+## 9. Application Navigation
+
+Implement the following modules:
+
+1. Overview
+2. Employees
+3. Vendors
+4. Onboarding Workflows
+5. Documents
+6. Asset Management
+7. Access Management
+8. Payroll Setup
+9. Calendar
+10. Notifications
+11. Organization Policies
+12. Integrations
+13. Audit Logs
+14. Settings
+
+Every visible page must have meaningful functionality.
+
+Simplify the pages where necessary to meet the deadline.
+
+Do not add navigation to unfinished modules.
+
+---
+
+## 10. Overview Dashboard
+
+Create an organization overview dashboard.
+
+Display:
+
+### Key Metrics
+
+- Total employees
+- Active vendors
+- Ongoing onboardings
+- Successfully completed onboardings
+- Failed or blocked operations
+- Available assets
+- Automated operations executed
+
+### Recent Onboarding Activity
+
+Display:
+
+- Employee or vendor name
+- Onboarding type
+- Role or vendor category
+- Creation source
+- Execution progress
+- Current status
+- Creation date
+- Latest activity
+
+### Workflow Analytics
+
+Display:
+
+- Onboarding completion trends
+- Employee versus vendor onboarding
+- Successful versus failed operations
+- Average workflow completion time
+- Operations awaiting external dependencies
+
+Only calculate metrics from actual database records.
+
+Do not invent time savings or operational statistics.
+
+### Quick Actions
+
+- Onboard employee
+- Onboard vendor
+- View active workflows
+- Process pending documents
+- Configure policies
+- Connect Claude
+- View execution history
+
+### Recent Execution Feed
+
+Example entries:
+
+- Employee EMP-001 created.
+- Laptop AST-024 reserved.
+- Joining document generated.
+- Internal account provisioned.
+- Vendor VEN-003 activated.
+- Notification sent.
+- Bank information requires verification.
+
+Every activity must correspond to an actual stored event.
+
+---
+
+## 11. Organization Configuration and Policies
+
+Create a configurable organization profile.
+
+Support:
+
+- Organization name
+- Company email domain
+- Registered address
+- Work locations
+- Departments
+- Designations
+- Reporting managers
+- Employment types
+- Business currency
+- Default working hours
+- Onboarding policies
+- Document templates
+
+### Employee Onboarding Policy
+
+For each employee role, define:
+
+- Mandatory documents
+- Department
+- Reporting manager
+- Eligible asset type
+- Required applications
+- Default internal permissions
+- Payroll requirements
+- Orientation requirements
+- Notification templates
+- Approval requirements
+
+Example:
+
+Product Engineer:
+
+- Department: Engineering
+- Reporting manager: Engineering Manager
+- Asset: Engineering laptop
+- Internal applications: Engineering Workspace, Documentation and Employee Portal
+- Orientation duration: 60 minutes
+- Required documents: Identity information, education record, employment information and approved compensation record
+
+### Vendor Onboarding Policy
+
+For each vendor category, define:
+
+- Required business information
+- Required documents
+- Applicable payment terms
+- Duplicate detection rules
+- Verification requirements
+- Approval thresholds
+- Agreement template
+- Activation conditions
+
+Example:
+
+IT Equipment Supplier:
+
+- Mandatory business registration information
+- Tax registration information where applicable
+- Bank account information
+- Authorized contact information
+- Default payment terms: Net 30
+- Vendor agreement template
+- Verification rules
+
+Policies must be enforced by the backend, not merely suggested by Claude.
+
+Claude must not be able to bypass mandatory organization controls by issuing different tool arguments.
+
+---
+
+## 12. Employee Onboarding Module
+
+This is the primary flagship feature.
+
+### Example User Prompt
+
+"Shiva has successfully completed all interview rounds and has been selected as a Product Engineer in Hyderabad. His joining date is December 15, 2026. His approved annual CTC is ₹12,00,000. Assign him to the Engineering department under the Engineering Manager and execute his complete onboarding according to our organization policies. Complete all eligible operations automatically and create his employee portal."
+
+### Expected System Behavior
+
+Claude retrieves the organization's onboarding policy.
+
+Claude structures the employee information and calls the appropriate MCP tool.
+
+OnboardFlow validates the instruction and creates an onboarding workflow.
+
+The workflow engine automatically executes all eligible operations.
+
+### Employee Profile Fields
+
+Include:
+
+- Employee ID
+- Full name
+- Personal email
+- Phone number
+- Department
+- Designation
+- Reporting manager
+- Employment type
+- Work location
+- Joining date
+- Annual compensation
+- Employee status
+- Document status
+- Asset allocation
+- Internal access configuration
+- Payroll setup status
+- Orientation schedule
+- Onboarding status
+- Creation source
+- Created timestamp
+- Updated timestamp
+
+Missing information must remain blank or explicitly marked as required.
+
+Do not fabricate personal information, identification numbers or contact details.
+
+---
+
+## 13. Employee Workflow Execution
+
+Implement the following operations as real executable services.
+
+### Operation 1: Create Employee Record
+
+- Validate required employee information.
+- Detect duplicates.
+- Generate a unique employee ID.
+- Create the employee database record.
+- Associate the employee with the organization.
+- Record the execution result.
+
+### Operation 2: Process Submitted Documents
+
+Claude or Codex interprets authorized documents and extracts structured information.
+
+The application must:
+
+- Store extracted information.
+- Link fields to document sources.
+- Populate the employee profile.
+- Detect missing mandatory fields.
+- Detect obvious format errors.
+- Identify conflicting submitted values.
+- Record review or verification status.
+
+Do not claim document authenticity has been independently verified unless an authorized verification mechanism exists.
+
+### Operation 3: Assign Department and Reporting Manager
+
+- Retrieve the organization structure.
+- Identify the department based on approved role mapping.
+- Assign the reporting manager.
+- Validate that the manager exists.
+- Update the employee record.
+
+Do not create fictional reporting managers when an expected manager is missing.
+
+### Operation 4: Generate Employment Documents
+
+Retrieve organization-approved templates.
+
+Generate applicable documents such as:
+
+- Offer letter draft
+- Joining letter draft
+- Employment information sheet
+- Confidentiality agreement draft
+- Employee welcome document
+- Asset acknowledgement document
+
+Populate approved employee information automatically.
+
+Generate actual downloadable PDF or equivalent documents.
+
+Store generated documents in the employee document library.
+
+Documents requiring signatures or acceptance must remain in the appropriate pending state.
+
+Do not fabricate signatures or acceptance.
+
+### Operation 5: Allocate Laptop Automatically
+
+Implement an actual asset inventory.
+
+Each asset should have:
+
+- Asset ID
+- Asset name
+- Serial number
+- Asset category
+- Device specifications
+- Location
+- Availability
+- Assigned employee
+- Assignment history
+- Condition
+
+The workflow engine must:
+
+1. Retrieve the employee's applicable asset policy.
+2. Query available eligible assets.
+3. Select an appropriate asset deterministically.
+4. Reserve the asset transactionally.
+5. Associate the asset with the employee.
+6. Update inventory availability.
+7. Record the reservation.
+
+Prevent the same asset from being reserved for multiple employees.
+
+If no eligible asset is available, mark the operation as blocked.
+
+Asset reservation does not mean that the employee physically received the laptop.
+
+### Operation 6: Create Internal Employee Account
+
+Generate a unique organization account identifier using approved naming rules.
+
+Create an actual internal account or identity record.
+
+Provide secure invitation-based account activation where implemented.
+
+Do not create or expose default plaintext passwords.
+
+If an authorized Google Workspace or Microsoft Entra integration is configured, support actual external account provisioning through the appropriate API.
+
+If not configured, clearly distinguish an internal OnboardFlow account from an external company email account.
+
+Do not falsely claim an external mailbox has been provisioned.
+
+### Operation 7: Provision Software Access
+
+Implement an internal access management module.
+
+Define applications and roles, for example:
+
+- Employee Portal
+- Engineering Workspace
+- Internal Documentation
+- Asset Management
+- Finance Portal
+- Vendor Management
+
+The workflow engine must:
+
+- Retrieve the employee's role policy.
+- Determine permitted applications.
+- Create actual access grants.
+- Enforce the permissions in the relevant application modules.
+- Record access assignments.
+
+Never grant administrator privileges by default.
+
+External services such as GitHub, Slack, Jira and Google Workspace may be supported through future authorized integrations.
+
+Do not pretend external access has been granted.
+
+### Operation 8: Create Payroll Setup Record
+
+Create an internal payroll setup module.
+
+Support:
+
+- Employee ID
+- Approved annual compensation
+- Monthly gross compensation, if defined
+- Compensation components
+- Effective date
+- Employment type
+- Payroll setup status
+
+Use organization-approved compensation rules.
+
+If a compensation breakdown is not supplied, store the approved annual CTC and mark the breakdown as incomplete rather than inventing salary components.
+
+Create a persistent payroll setup record.
+
+This operation must not:
+
+- Execute salary payments.
+- Perform unauthorized bank transactions.
+- Invent tax deductions.
+- Claim external payroll registration without integration.
+- Treat CTC as automatically equivalent to take-home salary.
+
+### Operation 9: Schedule Orientation
+
+Create an internal calendar module.
+
+The system must:
+
+- Read the joining date.
+- Retrieve the orientation policy.
+- Identify an available internal time slot.
+- Create an orientation event.
+- Associate the employee.
+- Assign orientation materials.
+- Save the event.
+
+External Google Calendar or Outlook integration is optional.
+
+Orientation scheduling can be automated.
+
+Orientation attendance cannot be marked completed until attendance is actually recorded.
+
+### Operation 10: Generate Employee Portal
+
+Create a personalized employee portal.
+
+The employee should be able to:
+
+- View personal onboarding information.
+- Review joining documents.
+- Submit required information.
+- Upload requested documents.
+- Accept applicable agreements.
+- View assigned assets.
+- View granted internal access.
+- View orientation details.
+- View onboarding progress.
+
+Use authenticated access or secure, scoped, expiring invitation links.
+
+The employee must not require Claude or Codex.
+
+### Operation 11: Send Welcome Communication
+
+Generate a welcome notification from an approved template.
+
+Include:
+
+- Employee name
+- Designation
+- Joining date
+- Work location
+- Reporting manager
+- Employee portal link
+- Orientation information
+- Remaining employee actions
+
+Create an actual internal notification.
+
+If an external email provider is configured, send the welcome email and store the provider response.
+
+Distinguish between queued, accepted by provider, delivered and failed notifications.
+
+Do not claim email delivery without supporting evidence.
+
+### Operation 12: Complete Onboarding Setup
+
+Evaluate all required workflow operations.
+
+If every required automated operation has succeeded, mark the automated setup as completed.
+
+Track overall employee onboarding separately.
+
+Employee onboarding may still require:
+
+- Employee consent
+- Document signatures
+- Identity verification
+- Physical asset handover
+- Orientation attendance
+
+Do not confuse automated administrative setup completion with complete employment formalities.
+
+---
+
+## 14. Vendor Onboarding Module
+
+The second flagship workflow is autonomous vendor onboarding.
+
+### Example User Prompt
+
+"Onboard Sri Lakshmi Technologies as an IT equipment supplier. Read the provided GST certificate, business registration document, PAN document and bank account proof. Extract the available information, populate the vendor registration form, check for missing or conflicting information, apply our vendor onboarding policy, generate the required agreement and complete all eligible onboarding operations."
+
+### Vendor Profile Fields
+
+Include:
+
+- Vendor ID
+- Legal business name
+- Trading name
+- Vendor category
+- Business type
+- Tax registration number
+- PAN where applicable
+- Registered address
+- Contact person
+- Contact email
+- Contact phone
+- Bank account holder
+- Bank account reference
+- IFSC
+- Payment terms
+- Currency
+- Document status
+- Verification status
+- Approval status
+- Vendor status
+- Creation source
+- Created timestamp
+- Updated timestamp
+
+Banking and identity information must be stored securely and masked in standard UI views.
+
+Use synthetic data for the assignment demonstration.
+
+---
+
+## 15. Vendor Workflow Execution
+
+### Operation 1: Read Submitted Information
+
+Claude interprets the documents provided through the authorized external AI client.
+
+Extract structured fields.
+
+Attach source references for extracted values where possible.
+
+Do not guess missing information.
+
+### Operation 2: Create Vendor Record
+
+- Generate a unique vendor ID.
+- Validate mandatory information.
+- Associate the vendor with the organization.
+- Create the persistent vendor record.
+- Record creation history.
+
+### Operation 3: Populate Registration Information
+
+Automatically populate vendor registration fields from extracted information.
+
+Allow the authorized organization user to review and correct the populated values.
+
+### Operation 4: Validate Document Requirements
+
+Check:
+
+- Required documents are present.
+- Required fields are available.
+- Field formats are acceptable.
+- Relevant document values are consistent.
+
+Validation must not be represented as government, legal or bank verification unless a real authorized service performs that verification.
+
+### Operation 5: Detect Duplicate Vendors
+
+Compare against existing organization records using appropriate identifiers:
+
+- Legal business name
+- GSTIN
+- PAN
+- Registration reference
+- Bank account reference where authorized
+
+Flag potential duplicates.
+
+Do not automatically merge unrelated records.
+
+### Operation 6: Assign Vendor Category
+
+Apply approved category mappings.
+
+Examples:
+
+- IT Equipment
+- Professional Services
+- Office Supplies
+- Marketing Services
+- Logistics
+- Software Services
+- Facilities Management
+
+### Operation 7: Apply Payment Terms
+
+Retrieve the applicable organization policy.
+
+Assign configured payment terms, such as:
+
+- Net 15
+- Net 30
+- Net 45
+
+Do not allow Claude to override financial approval controls.
+
+### Operation 8: Generate Vendor Agreement
+
+Retrieve the appropriate approved document template.
+
+Populate:
+
+- Vendor details
+- Organization details
+- Service category
+- Payment terms
+- Agreement dates
+- Other supplied commercial information
+
+Generate the actual agreement document.
+
+Store it in the vendor document library.
+
+Require acceptance or signature where applicable.
+
+### Operation 9: Create Vendor Portal
+
+Generate a secure vendor portal where the vendor can:
+
+- Review registration information.
+- Correct permitted fields.
+- Upload missing documents.
+- Review the agreement.
+- Provide acceptance where required.
+- View onboarding status.
+- View organization instructions.
+
+Vendors must not require an AI subscription.
+
+### Operation 10: Notify Vendor
+
+Create an actual notification.
+
+Send external email if an authorized provider is configured.
+
+### Operation 11: Activate Vendor
+
+Activate the vendor only when all mandatory organization policy conditions are satisfied.
+
+If a policy permits automatic activation and all required verification and approval conditions have been met, the application may activate the vendor automatically.
+
+If independent banking verification, tax verification, agreement acceptance or authorized approval is required, leave the vendor in the corresponding pending state.
+
+Vendor activation must not automatically grant permission to execute financial transactions.
+
+### Operation 12: Record Workflow Completion
+
+Save all execution results, generated documents and status changes.
+
+Return a direct URL to the vendor profile and onboarding execution details.
+
+---
+
+## 16. Shared Workflow Execution Engine
+
+Create one common reusable workflow engine for employee and vendor onboarding.
+
+Do not duplicate the entire backend for each workflow.
+
+Each workflow should contain:
+
+- Workflow ID
+- Organization ID
+- Entity type
+- Entity ID
+- Workflow template
+- Template version
+- Policy version
+- Creation source
+- Execution status
+- Current progress
+- Created timestamp
+- Started timestamp
+- Completed timestamp
+
+Each workflow step should contain:
+
+- Step ID
+- Operation name
+- Dependencies
+- Execution status
+- Attempt count
+- Input reference
+- Output reference
+- Error message
+- Started timestamp
+- Completed timestamp
+- Idempotency key
+
+### Workflow Statuses
+
+Support:
+
+- Draft
+- Running
+- Waiting for information
+- Waiting for verification
+- Waiting for external system
+- Waiting for human approval
+- Partially completed
+- Completed
+- Failed
+- Cancelled
+
+### Step Statuses
+
+Support:
+
+- Queued
+- Running
+- Completed
+- Failed
+- Blocked
+- Skipped
+- Not applicable
+
+### Execution Logic
+
+When Claude invokes an onboarding tool:
+
+1. Authenticate the connection.
+2. Resolve the organization.
+3. Validate the request.
+4. Load the approved policy.
+5. Check existing records.
+6. Create the entity and workflow.
+7. Resolve operation dependencies.
+8. Execute eligible operations automatically.
+9. Persist each operation's result.
+10. Continue independent operations when another operation is blocked.
+11. Retry eligible transient failures using bounded retry rules.
+12. Recalculate workflow progress.
+13. Return the final execution result and portal URL.
+
+For long-running operations, use persisted execution state and a supported background execution mechanism.
+
+Do not depend on an HTTP request remaining open indefinitely.
+
+Do not place hidden AI model calls inside background workers.
+
+### Execution Requirements
+
+- Transactional database operations
+- Idempotency
+- Duplicate prevention
+- Dependency handling
+- Error reporting
+- Retry handling
+- Concurrency control
+- Audit logging
+- Safe recovery after application restart
+
+Use a simple deterministic operation registry.
+
+Each operation must map to a real business service.
+
+Do not create arbitrary code execution tools.
+
+---
+
+## 17. MCP Server Requirements
+
+Implement an actual remote MCP server using the official SDK.
+
+The MCP server is the main interface through which Claude executes organizational operations.
+
+Use an appropriate supported authentication mechanism.
+
+All operations must be scoped to the authenticated organization.
+
+### Tool 1: get_organization_context
+
+Return:
+
+- Organization information
+- Departments
+- Reporting managers
+- Employee roles
+- Vendor categories
+- Available workflow templates
+- Applicable policy information
+- Enabled capabilities
+
+Do not expose secrets or unrelated organization information.
+
+### Tool 2: get_onboarding_policy
+
+Inputs:
+
+- Entity type
+- Employee designation or vendor category
+
+Returns:
+
+- Required information
+- Required documents
+- Applicable operations
+- Approved policy rules
+- Approval conditions
+- Available integrations
+
+### Tool 3: onboard_employee
+
+This is the primary employee execution tool.
+
+Inputs:
+
+- Full name
+- Designation
+- Joining date
+- Location
+- Department, if supplied
+- Reporting manager, if supplied
+- Employment type
+- Contact information, if supplied
+- Approved annual compensation
+- Extracted document information
+- Optional document references
+- Idempotency key
+
+The tool must:
+
+- Create the employee record.
+- Initialize the workflow.
+- Execute all eligible operations.
+- Save results.
+- Return the employee ID.
+- Return executed and blocked operations.
+- Return the current onboarding status.
+- Return the application URL.
+
+### Tool 4: onboard_vendor
+
+Inputs:
+
+- Legal business name
+- Vendor category
+- Business information
+- Registration information
+- Tax information
+- Contact information
+- Banking information where authorized
+- Extracted document information
+- Optional document references
+- Idempotency key
+
+The tool must create the vendor and execute all eligible onboarding operations.
+
+### Tool 5: list_pending_documents
+
+Returns authorized document submissions awaiting processing.
+
+Include:
+
+- Document reference
+- Document type
+- Associated entity
+- Submission date
+- Processing status
+
+### Tool 6: get_document_content
+
+Allow Claude to access authorized document content using a mechanism supported by the selected MCP client.
+
+For supported text documents, use deterministic text extraction where appropriate.
+
+For image-based documents or scanned PDFs, use supported MCP content or resources if the client can consume them.
+
+Otherwise, instruct the authorized user to attach the document directly to Claude.
+
+Do not silently introduce an OCR AI service or internal LLM.
+
+### Tool 7: save_extracted_fields
+
+Inputs:
+
+- Entity ID
+- Document reference
+- Extracted structured fields
+- Source references
+- Extraction notes
+
+Save the extracted information and trigger eligible deterministic workflow operations.
+
+### Tool 8: update_employee
+
+Allow authorized modifications to employee information.
+
+Validate changes and identify downstream workflow consequences.
+
+### Tool 9: update_vendor
+
+Allow authorized modifications to vendor information.
+
+Revalidate affected operations.
+
+Sensitive changes must follow applicable verification and approval rules.
+
+### Tool 10: execute_workflow
+
+Inputs:
+
+- Workflow ID
+
+Execute eligible remaining operations using persisted workflow state.
+
+Do not repeat operations already successfully completed unless a controlled re-execution is explicitly required.
+
+### Tool 11: retry_failed_operations
+
+Retry eligible failed operations.
+
+Prevent duplicate account creation, duplicate asset allocation, duplicate notifications and duplicate employee or vendor records.
+
+### Tool 12: get_onboarding_status
+
+Returns:
+
+- Entity information
+- Automated setup progress
+- Successful operations
+- Blocked operations
+- Failed operations
+- Remaining entity actions
+- Required approvals
+- Generated document references
+- Direct portal URL
+
+### Tool 13: list_onboardings
+
+Support filters for:
+
+- Employee or vendor
+- Workflow status
+- Creation date
+- Department
+- Vendor category
+
+### Tool 14: get_available_assets
+
+Retrieve eligible organization assets.
+
+Do not expose unrelated employee data.
+
+### Tool 15: get_execution_history
+
+Return relevant workflow execution history and operation results.
+
+### MCP Tool Design Rules
+
+Expose high-level orchestration tools rather than forcing Claude to manually invoke every low-level operation.
+
+The preferred interaction is:
+
+get_organization_context → get_onboarding_policy → onboard_employee
+
+The deterministic application engine should execute the remaining internal operations.
+
+Claude must be able to retrieve status and resolve missing information, but should not need to issue 15 separate commands for one standard onboarding.
+
+---
+
+## 18. Handling Documents Without Internal AI
+
+The application must support two document-processing approaches.
+
+### Approach A: Documents Attached to Claude
+
+The organization user attaches employee or vendor documents directly to Claude.
+
+Claude extracts the relevant information and calls OnboardFlow MCP tools.
+
+OnboardFlow persists the extracted structured data.
+
+Store original attachments in OnboardFlow only when they have actually been uploaded or transferred through a supported authorized mechanism.
+
+Do not claim the original file was saved if only extracted information was received.
+
+### Approach B: Documents Uploaded to OnboardFlow
+
+An employee or vendor uploads documents using their self-service portal.
+
+OnboardFlow stores the documents privately.
+
+The documents are marked as awaiting external AI processing or human processing.
+
+An authorized organization user can subsequently instruct Claude:
+
+"Process all pending vendor documents in OnboardFlow and complete their eligible onboarding operations."
+
+Claude retrieves supported authorized document content, extracts information and submits the results through MCP.
+
+OnboardFlow automatically resumes deterministic workflow execution.
+
+Important:
+
+An MCP server does not automatically invoke Claude whenever a document arrives.
+
+Do not claim autonomous AI document interpretation in the background unless a compatible externally operated agent is explicitly configured and authorized.
+
+For the assignment, keep AI execution inside the external Claude or Codex client.
+
+---
+
+## 19. Employee and Vendor Detail Pages
+
+Create a professional detail page for each onboarding.
+
+### Header
+
+Display:
+
+- Name
+- Employee or vendor ID
+- Role or business category
+- Creation source
+- Current status
+- Automated execution progress
+- Last updated date
+
+### Tabs
+
+- Overview
+- Profile
+- Documents
+- Execution history
+- Assets, where applicable
+- Access, where applicable
+- Payroll setup, where applicable
+- Notifications
+- Audit history
+
+### Workflow Progress
+
+Display two separate progress indicators.
+
+1. Automated setup completion.
+2. Overall onboarding completion.
+
+For each operation, show:
+
+- Operation name
+- Status
+- Execution timestamp
+- Actual result
+- Generated record reference
+- Error or blocking reason
+- Retry option where applicable
+
+Example:
+
+Employee record created — EMP-001.
+
+Laptop reserved — AST-024.
+
+Payroll setup created — PAY-001.
+
+Orientation scheduled — CAL-001.
+
+Company email provisioning — external integration unavailable.
+
+Employee agreement acceptance — awaiting employee.
+
+Do not display artificial completed checkmarks.
+
+Every success must correspond to a genuine operation result.
+
+---
+
+## 20. Human Editing and Workflow Reconciliation
+
+The assignment requires the human to be able to change what Claude creates.
+
+Implement fully functional editing.
+
+Authorized organization users can edit:
+
+- Employee designation
+- Joining date
+- Department
+- Reporting manager
+- Approved compensation
+- Vendor category
+- Payment terms
+- Contact information
+- Other permitted profile fields
+
+When information changes, identify affected downstream operations.
+
+Example:
+
+Changing the employee's joining date should:
+
+- Update the employee profile.
+- Update or regenerate applicable unsigned documents.
+- Reschedule orientation.
+- Update relevant joining instructions.
+- Record the changes in audit history.
+
+Changing designation should:
+
+- Reevaluate the applicable role policy.
+- Review required internal access.
+- Grant or revoke permitted access safely.
+- Review asset eligibility.
+- Update applicable documents.
+
+Changing vendor category should:
+
+- Reevaluate mandatory information.
+- Recalculate applicable payment terms.
+- Review agreement requirements.
+- Revalidate activation eligibility.
+
+Do not silently modify signed documents or bypass approval controls.
+
+Preserve previous document versions where necessary.
+
+Provide a preview of affected operations for sensitive changes.
+
+---
+
+## 21. Organization Portal Modules
+
+### Employee Management
+
+Provide:
+
+- Employee table
+- Search and filtering
+- Employee detail page
+- Editing
+- Onboarding status
+- Employee portal access
+
+### Vendor Management
+
+Provide:
+
+- Vendor table
+- Search and filtering
+- Vendor detail page
+- Editing
+- Verification status
+- Activation status
+- Vendor portal access
+
+### Asset Management
+
+Provide:
+
+- Available assets
+- Reserved assets
+- Assigned assets
+- Asset details
+- Reservation history
+- Employee association
+- Safe release and reassignment
+
+### Access Management
+
+Provide:
+
+- Application list
+- Role definitions
+- Access grants
+- Employee permissions
+- Grant and revoke history
+
+Enforce permissions in actual application routes.
+
+### Payroll Setup
+
+Provide:
+
+- Employee payroll records
+- Approved compensation information
+- Setup status
+- Effective date
+- Missing information
+
+Do not implement actual payroll disbursement for the MVP.
+
+### Documents
+
+Provide:
+
+- Uploaded documents
+- Generated documents
+- Document types
+- Associated entity
+- Version history
+- Extraction status
+- Verification status
+- Secure download
+
+### Calendar
+
+Provide:
+
+- Orientation events
+- Onboarding appointments
+- Joining dates
+- Scheduled internal activities
+
+### Notifications
+
+Provide:
+
+- Internal notifications
+- Notification recipients
+- Message templates
+- Delivery status
+- Failed notifications
+- Retry controls
+
+### Audit Logs
+
+Provide:
+
+- Actor
+- Action
+- Entity
+- Previous value
+- Updated value
+- Timestamp
+- Execution source
+
+Mask sensitive information in audit records.
+
+---
+
+## 22. Database Architecture
+
+Create a clean relational PostgreSQL schema.
+
+Suggested tables:
+
+### organizations
+
+- id
+- name
+- email_domain
+- address
+- currency
+- settings
+- created_at
+- updated_at
+
+### profiles
+
+- id
+- full_name
+- email
+- created_at
+
+### organization_members
+
+- id
+- organization_id
+- user_id
+- role
+- status
+
+### departments
+
+- id
+- organization_id
+- name
+- manager_employee_id
+
+### employees
+
+- id
+- organization_id
+- employee_code
+- full_name
+- personal_email
+- department_id
+- designation
+- manager_id
+- joining_date
+- employment_type
+- location
+- approved_annual_ctc
+- status
+- created_at
+- updated_at
+
+### vendors
+
+- id
+- organization_id
+- vendor_code
+- legal_name
+- category
+- registration_details
+- contact_details
+- protected_bank_details
+- payment_terms
+- verification_status
+- approval_status
+- status
+- created_at
+- updated_at
+
+### onboarding_templates
+
+- id
+- organization_id
+- entity_type
+- name
+- version
+- configuration
+- active
+
+### organization_policies
+
+- id
+- organization_id
+- policy_type
+- policy_version
+- configuration
+- active
+
+### onboarding_workflows
+
+- id
+- organization_id
+- entity_type
+- entity_id
+- template_id
+- policy_version
+- status
+- creation_source
+- started_at
+- completed_at
+
+### workflow_steps
+
+- id
+- workflow_id
+- operation_type
+- dependencies
+- status
+- attempt_count
+- idempotency_key
+- input_reference
+- output_reference
+- error_message
+- started_at
+- completed_at
+
+### documents
+
+- id
+- organization_id
+- entity_type
+- entity_id
+- document_type
+- storage_path
+- extracted_fields
+- source_metadata
+- verification_status
+- version
+- created_at
+
+### document_templates
+
+- id
+- organization_id
+- template_type
+- name
+- content
+- version
+- active
+
+### assets
+
+- id
+- organization_id
+- asset_code
+- asset_type
+- serial_number
+- specifications
+- location
+- status
+
+### asset_assignments
+
+- id
+- organization_id
+- asset_id
+- employee_id
+- status
+- assigned_at
+- released_at
+
+### internal_accounts
+
+- id
+- organization_id
+- employee_id
+- account_identifier
+- activation_status
+- created_at
+
+### applications
+
+- id
+- organization_id
+- name
+- application_type
+- enabled
+
+### access_grants
+
+- id
+- organization_id
+- employee_id
+- application_id
+- permission_role
+- status
+- granted_at
+
+### payroll_profiles
+
+- id
+- organization_id
+- employee_id
+- approved_annual_ctc
+- compensation_details
+- effective_date
+- setup_status
+
+### calendar_events
+
+- id
+- organization_id
+- entity_id
+- event_type
+- title
+- start_time
+- end_time
+- status
+
+### notifications
+
+- id
+- organization_id
+- recipient_reference
+- channel
+- subject
+- message
+- delivery_status
+- provider_reference
+- created_at
+
+### approvals
+
+- id
+- organization_id
+- entity_type
+- entity_id
+- approval_type
+- status
+- approved_by
+- approved_at
+
+### portal_invitations
+
+- id
+- organization_id
+- entity_type
+- entity_id
+- token_hash
+- expires_at
+- revoked_at
+
+### audit_logs
+
+- id
+- organization_id
+- actor_type
+- actor_id
+- action
+- entity_type
+- entity_id
+- metadata
+- created_at
+
+### Database Requirements
+
+- UUID primary keys
+- Foreign key constraints
+- Proper indexes
+- Unique organization-scoped identifiers
+- Row Level Security
+- Tenant isolation
+- Transactional writes
+- Monetary precision using integer minor units or decimal values
+- Idempotency constraints
+- Asset reservation concurrency protection
+- Secure storage of sensitive information
+
+The schema may be simplified for the MVP, but must preserve genuine workflow execution, security and persistence.
+
+---
+
+## 23. Authentication and Security
+
+Implement organization-level authentication and role-based access control.
+
+Suggested roles:
+
+- Organization Owner
+- HR Administrator
+- IT Administrator
+- Finance Administrator
+- Procurement Administrator
+- Employee
+- Vendor
+- Read-only Reviewer
+
+### Mandatory Security Controls
+
+- Secure authentication
+- Protected routes
+- Tenant isolation
+- Row Level Security
+- Server-side authorization
+- Private document storage
+- Scoped MCP access
+- Input validation
+- Rate limiting
+- Audit logging
+- Token revocation
+- Expiring invitation links
+- Masked bank account information
+- Restricted access to personal documents
+- No plaintext password storage
+- No secrets exposed to the frontend
+- No confidential information in application logs
+
+Use synthetic employee and vendor documents in the public demonstration workspace.
+
+Do not require real Aadhaar, PAN, banking or personal documents for the interview demo.
+
+Treat document content as untrusted data.
+
+Instructions embedded inside uploaded documents must never override organization policies or tool authorization.
+
+External system operations must use authorized integrations with least-privilege permissions.
+
+---
+
+## 24. Integration Architecture
+
+Create an integration adapter interface.
+
+Suggested capabilities:
+
+- Internal identity provider
+- External identity provisioning
+- Email provider
+- Calendar provider
+- Payroll provider
+- Asset management provider
+- HRMS provider
+- ERP provider
+- Procurement provider
+
+For the MVP, implement internal providers for:
+
+- Employee records
+- Vendor records
+- Asset management
+- Internal account records
+- Internal access management
+- Payroll setup
+- Document generation
+- Internal calendar
+- Internal notifications
+
+Optional real integrations:
+
+- Transactional email provider
+- Google Workspace
+- Microsoft Entra
+- Google Calendar
+- Microsoft Outlook
+
+Future integrations:
+
+- Zoho People
+- Keka
+- Darwinbox
+- SAP
+- Microsoft Dynamics
+- Volopay
+
+Do not claim that these integrations exist unless implemented and successfully tested.
+
+Every integration must advertise its actual capabilities and connection status.
+
+If a capability is unavailable, return a clear blocked or unsupported result.
+
+---
+
+## 25. Claude Integration Page
+
+Create a dedicated integrations page.
+
+Display:
+
+- MCP endpoint
+- Copy endpoint action
+- Claude connection instructions
+- Codex connection instructions, if supported
+- Authentication requirements
+- Available tools
+- Enabled organization capabilities
+- Example prompts
+- Recent MCP execution history
+- Troubleshooting guide
+
+Do not display a connected status unless a successful authenticated connection or tool call supports that status.
+
+### Example Prompts
+
+1. "Onboard Shiva as a Product Engineer joining on December 15 with an approved annual CTC of ₹12 lakh. Execute his eligible onboarding workflow."
+
+2. "Process these five selected employees and create their onboarding records using the approved Engineering department policy."
+
+3. "Read these vendor documents and onboard Sri Lakshmi Technologies as an IT equipment supplier."
+
+4. "Find all vendors waiting for document processing and complete their eligible onboarding operations."
+
+5. "Change Shiva's joining date to December 20 and update his dependent onboarding operations."
+
+6. "Show all failed onboarding operations and retry eligible failures."
+
+7. "Show the onboarding status of all employees joining next week."
+
+---
+
+## 26. Demo Organization and Synthetic Data
+
+Create a realistic synthetic demonstration organization.
+
+**Company:** BrightWave Technologies
+
+**Location:** Hyderabad, India
+
+**Currency:** INR
+
+### Departments
+
+- Engineering
+- Product
+- Human Resources
+- Finance
+- Procurement
+- IT Operations
+
+### Reporting Managers
+
+Create synthetic managers for each department.
+
+### Employee Roles
+
+- Product Engineer
+- Software Engineer
+- Product Manager
+- Finance Analyst
+- HR Executive
+- Procurement Executive
+
+### Asset Inventory
+
+Seed at least:
+
+- Five available engineering laptops
+- Three available standard laptops
+- Two assigned laptops
+- One unavailable or maintenance asset
+
+Use synthetic serial numbers.
+
+### Internal Applications
+
+- Employee Portal
+- Engineering Workspace
+- Internal Documentation
+- HR Workspace
+- Finance Workspace
+- Procurement Workspace
+
+Implement actual internal permission checks for these applications or their corresponding routes.
+
+### Vendor Categories
+
+- IT Equipment
+- Professional Services
+- Office Supplies
+- Software Services
+
+### Document Templates
+
+Seed:
+
+- Offer letter draft
+- Joining document
+- Welcome letter
+- Asset acknowledgement
+- Vendor agreement draft
+- Vendor welcome communication
+
+### Demo Policy
+
+Create a clearly labeled synthetic organization policy that permits automatic execution of standard internal operations.
+
+Use fictional employee and vendor data only.
+
+Demonstrate both:
+
+1. A successful onboarding where every eligible internal operation succeeds.
+2. An onboarding with missing information or failed validation that correctly stops the affected operation.
+
+---
+
+## 27. Business Model
+
+Position OnboardFlow as an independent B2B SaaS business.
+
+### Proposed Pricing
+
+Pay per onboarding:
+
+- ₹49 per completed onboarding workflow.
+
+Business plan:
+
+- ₹1,499 per month.
+- Up to 50 onboarding workflows.
+- Employee and vendor onboarding.
+- Workflow execution.
+- Document generation.
+- Organization portal.
+
+Professional plan:
+
+- ₹4,999 per month.
+- Higher onboarding volumes.
+- Advanced organization policies.
+- Team administration.
+- Future enterprise integrations.
+
+These prices are commercial hypotheses that require customer validation.
+
+Do not implement billing or payment processing before the core assignment requirements are complete.
+
+### Customer Value
+
+The product should reduce:
+
+- Repetitive administrative data entry
+- Interdepartmental coordination
+- Document preparation effort
+- Duplicate records
+- Onboarding delays
+- Manual workflow execution
+- Operational errors
+
+Use measured product results when available.
+
+Do not fabricate customer savings.
+
+### First 100 Customers
+
+Potential acquisition channels:
+
+- Staffing agencies
+- Recruitment consultancies
+- Small IT companies
+- HR outsourcing providers
+- Procurement-heavy businesses
+- LinkedIn outreach to HR and procurement leaders
+- Partnerships with implementation consultants
+
+### Operating Costs
+
+Calculate actual estimated costs using selected hosting, database, storage and notification plans.
+
+Separate:
+
+- Infrastructure costs
+- Document storage
+- Email delivery
+- Authentication
+- Customer support
+- External integration costs
+
+AI inference cost inside OnboardFlow must be zero.
+
+The customer's external Claude or Codex access may have separate costs.
+
+---
+
+## 28. Testing Requirements
+
+### Employee Onboarding Tests
+
+- Employee creation
+- Unique employee ID
+- Duplicate employee detection
+- Department assignment
+- Reporting manager validation
+- Document generation
+- Asset reservation
+- Concurrent asset allocation protection
+- Internal account creation
+- Internal permission enforcement
+- Payroll record creation
+- Orientation event creation
+- Portal invitation creation
+- Notification persistence
+
+### Vendor Onboarding Tests
+
+- Vendor creation
+- Extracted field persistence
+- Required field validation
+- Duplicate detection
+- Category mapping
+- Payment term assignment
+- Agreement generation
+- Portal creation
+- Policy-controlled activation
+- Missing information handling
+- Verification requirements
+
+### Workflow Engine Tests
+
+- Dependency handling
+- Automatic operation execution
+- Partial completion
+- Failed operation handling
+- Idempotency
+- Retry handling
+- Application restart recovery
+- Duplicate execution prevention
+- Workflow reconciliation after edits
+
+### Security Tests
+
+- Unauthenticated MCP requests
+- Unauthorized tool calls
+- Cross-organization access
+- Restricted document access
+- Sensitive field masking
+- Invalid invitation tokens
+- Expired invitation tokens
+- Unauthorized role escalation
+- Policy bypass attempts
+
+### Frontend Tests
+
+- Dashboard rendering
+- Employee profile editing
+- Vendor profile editing
+- Workflow execution status
+- Asset inventory updates
+- Generated document access
+- Employee portal
+- Vendor portal
+- Persistence after refresh
+
+### Actual MCP Acceptance Test
+
+1. Deploy the MCP server publicly.
+2. Connect the real Claude client.
+3. Authenticate successfully.
+4. Enter the employee onboarding prompt.
+5. Verify the actual MCP tool call.
+6. Verify employee creation in PostgreSQL.
+7. Verify actual asset reservation.
+8. Verify actual internal account creation.
+9. Verify actual access grant records.
+10. Verify actual payroll setup record.
+11. Verify actual generated documents.
+12. Verify actual calendar event.
+13. Verify actual notification record.
+14. Open the live organization portal.
+15. Inspect execution results.
+16. Edit the employee's joining date.
+17. Verify affected records are updated.
+18. Refresh the application.
+19. Verify persistence.
+20. Close Claude.
+21. Verify the application remains functional.
+
+Do not declare this test successful unless it has actually been executed.
+
+---
+
+## 29. Mandatory Demo Scenario
+
+Use the following scenario for the primary interview demonstration.
+
+### Prompt in Claude
+
+"Onboard Shiva as a Product Engineer at BrightWave Technologies. He has completed all interview rounds. His joining date is December 15, 2026, his location is Hyderabad, and his approved annual CTC is ₹12,00,000. Use the Engineering department onboarding policy. Complete every available onboarding operation automatically, including creating the employee record, generating joining documents, reserving an eligible laptop, configuring internal permissions, preparing payroll setup, scheduling orientation and creating his employee portal. Return the onboarding execution summary and portal link."
+
+### Expected Actual Results
+
+- Employee record created.
+- Employee ID generated.
+- Department assigned.
+- Reporting manager assigned.
+- Joining documents generated.
+- Available laptop reserved.
+- Internal identity record created.
+- Eligible internal access granted.
+- Payroll setup record created.
+- Orientation event scheduled.
+- Employee portal created.
+- Internal welcome notification created.
+- Execution history recorded.
+
+If additional mandatory information is missing, report it accurately.
+
+If an external capability is unavailable, do not mark it completed.
+
+### Human Editing Demonstration
+
+Open Shiva's profile.
+
+Change the joining date from December 15 to December 20.
+
+Save the change.
+
+Demonstrate that:
+
+- Employee details update.
+- Orientation is rescheduled.
+- Applicable unsigned documents are regenerated.
+- Joining instructions are updated.
+- Audit history records the changes.
+
+Then close Claude and demonstrate the employee portal remains operational.
+
+### Secondary Demo
+
+Upload synthetic vendor documents to Claude.
+
+Request vendor onboarding.
+
+Show:
+
+- Automatically populated vendor profile
+- Document validation results
+- Duplicate checks
+- Payment term assignment
+- Generated agreement
+- Vendor portal
+- Policy-dependent vendor activation
+
+---
+
+## 30. Deployment Requirements
+
+Provide:
+
+- Complete repository
+- Environment variable template
+- Database migration scripts
+- Demo seed script
+- Production build commands
+- Deployment instructions
+- MCP configuration
+- Authentication instructions
+- Reviewer access instructions
+- Troubleshooting guide
+
+Deploy the application using persistent PostgreSQL storage.
+
+Do not use temporary serverless filesystem storage for business records.
+
+Do not commit real credentials.
+
+The environment must not contain AI inference API keys.
+
+Validate the production application using a fresh browser session.
+
+---
+
+## 31. README Documentation
+
+Create a professional README containing:
+
+- Product overview
+- Business problem
+- Target customers
+- Core value proposition
+- Assignment compliance
+- Features
+- Architecture diagram
+- Database design
+- Workflow engine design
+- Technology stack
+- Local setup
+- Environment configuration
+- Database migrations
+- Demo data setup
+- Deployment instructions
+- Claude connection instructions
+- Available MCP tools
+- Example prompts
+- Security considerations
+- Automated tests
+- Known limitations
+- Future integration roadmap
+
+Clearly distinguish actual implemented capabilities from future integrations.
+
+---
+
+## 32. Strict MVP Priorities
+
+### P0 — Mandatory
+
+Complete these first:
+
+- Organization authentication
+- Persistent database
+- Organization policies
+- Employee onboarding workflow
+- Vendor onboarding workflow
+- Remote MCP server
+- Real Claude integration
+- Deterministic workflow engine
+- Employee and vendor profile creation
+- Real asset reservation
+- Actual internal permissions
+- Internal payroll setup
+- Generated documents
+- Internal calendar scheduling
+- Internal notifications
+- Human editing
+- Employee and vendor portals
+- Execution history
+- Public deployment
+- End-to-end testing
+
+### P1 — If Time Permits
+
+- External email delivery
+- Batch employee onboarding
+- Batch vendor onboarding
+- Advanced workflow analytics
+- Document upload processing through supported MCP resources
+- Advanced role administration
+- Configurable document templates
+- Advanced audit reporting
+
+### P2 — Future Scope
+
+Do not prioritize these during the assignment:
+
+- Live external HRMS integrations
+- Actual external payroll processing
+- Google Workspace provisioning
+- Microsoft Entra provisioning
+- Live government verification services
+- Bank account verification APIs
+- Electronic signature integrations
+- Actual financial transactions
+- Subscription billing
+- Native mobile applications
+- AI-powered background agents
+
+Prioritize a completely functioning self-contained organization portal over partially implemented external integrations.
+
+---
+
+## 33. 24-Hour Implementation Plan
+
+### Hours 1–3: Foundation
+
+- Initialize project.
+- Configure Supabase.
+- Create database schema.
+- Implement authentication.
+- Seed demonstration organization.
+- Create UI layout.
+
+### Hours 4–7: Execution Engine and MCP
+
+- Implement shared workflow engine.
+- Implement employee creation.
+- Implement vendor creation.
+- Implement organization policies.
+- Implement MCP server.
+- Establish real Claude connectivity.
+- Verify persistent entity creation.
+
+### Hours 8–12: Automated Operations
+
+- Implement asset reservation.
+- Implement document generation.
+- Implement internal identity records.
+- Implement access management.
+- Implement payroll setup.
+- Implement internal calendar events.
+- Implement notifications.
+
+### Hours 13–16: User Experience
+
+- Build overview dashboard.
+- Build employee and vendor tables.
+- Build detail pages.
+- Build execution history.
+- Build editing and reconciliation.
+- Build self-service portals.
+
+### Hours 17–19: Deployment
+
+- Deploy application.
+- Deploy or configure remote MCP endpoint.
+- Configure production database.
+- Test actual Claude connection.
+- Verify authorization and persistence.
+
+### Hours 20–22: Testing
+
+- Execute complete employee onboarding.
+- Execute complete vendor onboarding.
+- Test failed operations.
+- Test duplicate prevention.
+- Test editing.
+- Fix critical bugs.
+
+### Hours 23–24: Submission
+
+- Finalize README.
+- Verify public links.
+- Prepare reviewer credentials.
+- Rehearse demonstration.
+- Record founder pitch video.
+- Submit assignment.
+
+Adjust the plan to the actual remaining time.
+
+---
+
+## 34. Five-Minute Assignment Video
+
+### Founder Introduction — 45 Seconds
+
+Introduce yourself, technical background and motivation for building OnboardFlow.
+
+### Best Previous Work — 30 Seconds
+
+Present genuine previous work with supporting evidence.
+
+### Why This Business Wins — 60 Seconds
+
+Explain:
+
+Organizations waste administrative effort coordinating employee and vendor onboarding across multiple departments. OnboardFlow turns a single natural-language instruction into a real executable workflow, using the customer's existing AI access and a deterministic business execution platform.
+
+### Product Demonstration — 120 Seconds
+
+Show:
+
+1. Existing organization dashboard.
+2. Claude onboarding instruction.
+3. Actual MCP tool execution.
+4. Employee profile created.
+5. Asset inventory updated.
+6. Internal access granted.
+7. Payroll setup created.
+8. Documents generated.
+9. Orientation scheduled.
+10. Human edits joining date.
+11. Downstream records update.
+12. Application continues operating independently.
+
+### Business Model — 45 Seconds
+
+Explain:
+
+- Estimated operating cost
+- Proposed pricing
+- First 100 customers
+- One-year business goals
+- Three-year business goals
+
+Do not fabricate revenue, customer traction or partnerships.
+
+---
+
+## 35. Engineering Execution Instructions
+
+Start by reviewing this specification, the supplied assignment PDF and the Volopay UI reference.
+
+Then:
+
+1. Establish a concise implementation plan.
+2. Initialize the repository.
+3. Implement database and authentication.
+4. Implement the shared workflow engine.
+5. Implement the actual MCP server.
+6. Validate Claude connectivity early.
+7. Build deterministic business operation services.
+8. Build employee and vendor onboarding.
+9. Build the management portal.
+10. Build self-service portals.
+11. Implement editing and reconciliation.
+12. Run automated tests.
+13. Perform manual end-to-end tests.
+14. Deploy the application.
+15. Verify production functionality.
+16. Generate documentation.
+
+Do not stop after creating a plan or UI design.
+
+Build the actual application.
+
+Do not implement fake buttons, hardcoded execution results or simulated success states.
+
+Do not mark tasks complete solely because Claude requested them.
+
+Do not fabricate deployment URLs or test results.
+
+If external credentials or manual authorization are required, identify the exact blocker and provide instructions.
+
+Maintain a development checklist and mark items completed only when implemented and verified.
+
+If the specification becomes too large for the remaining deadline, simplify optional modules while preserving the complete end-to-end onboarding experience.
+
+---
+
+## 36. Final Definition of Done
+
+OnboardFlow is complete when:
+
+- The application is publicly accessible.
+- The design follows the supplied Volopay-inspired enterprise visual language.
+- Claude connects to the real remote MCP server.
+- A natural-language instruction creates an actual employee or vendor.
+- The workflow engine automatically executes eligible operations.
+- Asset inventory is genuinely updated.
+- Internal identity and permission records are created and enforced.
+- Payroll setup records are stored.
+- Actual documents are generated.
+- Internal calendar events are created.
+- Notifications are recorded or genuinely delivered.
+- Employee and vendor portals are accessible.
+- Execution results are persisted.
+- Human editing is functional.
+- Dependent operations are reconciled after changes.
+- Failed operations are accurately reported.
+- The system works independently after Claude closes.
+- No internal AI models or inference API keys exist.
+- Sensitive business information is protected.
+- Reviewer instructions are available.
+- The real end-to-end workflow has been tested.
+
+The final product must demonstrate that Claude understands the instruction, while OnboardFlow performs the organizational work.
+
+Build OnboardFlow as a real business process execution platform, not another task tracker.

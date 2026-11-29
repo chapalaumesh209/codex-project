@@ -1,0 +1,31 @@
+{
+  "removed": [
+    "Recent authenticated MCP activity",
+    "Execution overview",
+    "Real records. Live execution state.",
+    "View workflows"
+  ],
+  "verified_at": "2026-11-28T13:24:23.727Z",
+  "origin": "https://onboardflow-platform.vercel.app",
+  "order": [
+    "Connect with Claude Code",
+    "Employee test prompt",
+    "Vendor test prompt",
+    "or",
+    "Claude, Codex & MCP"
+  ],
+  "prompt_count": 2,
+  "copy_buttons_match_displayed_prompts": true,
+  "workspace_settings_link": true,
+  "widths": [
+    1440,
+    900,
+    390
+  ],
+  "root_overflow": false,
+  "page_errors": 0,
+  "runtime_commit": "5183135",
+  "deployment_id": "dpl_MUNoGk37czDJYt6mDc6vCT5gqnwf",
+  "typecheck": "passed",
+  "production_build": "passed"
+}

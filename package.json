@@ -1,15 +1,49 @@
 {
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "1.30.0"
-  },
-  "name": "codex-project",
+  "name": "onboardflow",
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
-    "test": "node --test"
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build && node scripts/package-standalone.mjs",
+    "start": "node .next/standalone/server.js",
+    "typecheck": "tsc --noEmit",
+    "setup:local": "tsx scripts/setup-local.ts",
+    "db:start": "tsx scripts/local-postgres.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "demo:run": "tsx scripts/demo.ts",
+    "member:create": "tsx scripts/create-member.ts",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:browser": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build",
+    "local:start": "node scripts/manage-local-services.mjs start",
+    "local:stop": "node scripts/manage-local-services.mjs stop",
+    "local:status": "node scripts/manage-local-services.mjs status",
+    "verify:deployment": "tsx scripts/verify-deployment.ts"
   },
-  "engines": {
-    "node": ">=20"
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@vercel/functions": "^3.12.0",
+    "dotenv": "^17.2.3",
+    "lucide-react": "^0.577.0",
+    "next": "16.4.6",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.3.6"
   },
-  "private": true
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.19.0",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "embedded-postgres": "19.0.0-beta.20",
+    "prettier": "^3.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
 }

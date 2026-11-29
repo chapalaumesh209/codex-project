@@ -1,0 +1,21 @@
+{
+  "origin": "https://onboardflow-platform.vercel.app",
+  "verified_at": "2026-11-28T06:49:33.637Z",
+  "deployment_id": "dpl_GkHM4i6c6xTnF7p7tQffvkgsnRXm",
+  "target": "production",
+  "status": "READY",
+  "framework": "Next.js",
+  "application_commit": "d91fcc555c2ae9bcfd4c9d7fc7eea9e1470c7670",
+  "build_duration_seconds": 32,
+  "verified_project_domain": true,
+  "follows_future_production_deployments": true,
+  "public_acceptance_checks": 10,
+  "legacy_redirects_verified": true,
+  "browser_page_errors": 0,
+  "monitoring": "Runtime error scan only; persistent monitoring/drains were not assessed or changed.",
+  "claude_account_connection_verified": false,
+  "runtime_error_scan": {
+    "records_returned": 0,
+    "scope": "new production deployment, level:error, preceding 15 minutes"
+  }
+}
